@@ -626,6 +626,15 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   transform: scaleX(1);
 }
 
+/* Home-top only: the bar sits over the dark silk stage, so its ink flips with it. */
+.nav-over-hero .nav-tab {
+  color: var(--hero-ink);
+}
+
+.nav-over-hero .nav-tab::after {
+  background: var(--hero-gold);
+}
+
 .mobile-nav-toggle {
   display: none !important;
 }
@@ -858,7 +867,7 @@ button:disabled {
 }
 
 /* ============================================================
-   Product Concepts — four concept builds in a plus grid
+   Product Concepts — four concept builds as staggered image cards
    ============================================================ */
 .concept-band {
   --concept-gap: 3rem;
@@ -870,9 +879,9 @@ button:disabled {
 }
 
 .concept-head {
-  max-width: 720px;
-  margin: 0 auto 2.75rem auto;
-  text-align: center;
+  max-width: 780px;
+  margin: 0 0 3rem 0;
+  text-align: left;
 }
 
 .concept-head .premium-eyebrow {
@@ -895,91 +904,59 @@ button:disabled {
   margin: 0;
 }
 
-/* The two hairlines only read through the grid gap, which draws the plus. */
-.concept-stage {
-  position: relative;
-}
-
-.concept-stage::before,
-.concept-stage::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.concept-stage::before {
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-}
-
-.concept-stage::after {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-}
-
+/* Two staggered columns: the even cards sit lower and lead with their artwork. */
 .concept-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* Equal rows keep the stage midpoint inside the gap, where the plus sits. */
-  grid-auto-rows: 1fr;
   gap: var(--concept-gap);
-}
-
-.concept-plus {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 2.5rem;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 0 0 4px rgba(20, 72, 94, 0.9), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .concept-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: 1.4rem;
   padding: clamp(1.4rem, 2.2vw, 1.85rem);
   border-radius: 20px;
-  /* Opaque so the crosshair only reads in the gap, never through a card. */
-  background: linear-gradient(180deg, #1a5a74 0%, #113f52 100%);
-  border: 1px solid var(--concept-hairline);
+  background: #0b3141;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px -26px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
+.concept-card:nth-child(even) {
+  margin-top: 3rem;
+}
+
 .concept-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(125, 211, 252, 0.32);
+  border-color: rgba(125, 211, 252, 0.45);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 34px 64px -26px rgba(0, 0, 0, 0.7);
 }
 
-.concept-index {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.3rem;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.16);
+.concept-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.concept-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.concept-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.concept-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
 .concept-sector {
@@ -1047,15 +1024,6 @@ button:disabled {
   margin-top: 3px;
 }
 
-.concept-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-bottom: 1.15rem;
-}
-
-.concept-tags span,
 .concept-modal-tags span {
   font-size: 0.72rem;
   font-weight: 700;
@@ -1066,17 +1034,26 @@ button:disabled {
   border-radius: 9999px;
 }
 
+.concept-card:nth-child(even) .concept-media {
+  order: -1;
+}
+
+/* The pill floats over the artwork corner, as in the reference. */
 .concept-more {
+  position: absolute;
+  z-index: 1;
+  right: 0.9rem;
+  bottom: 0.9rem;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  align-self: flex-start;
-  margin-top: 1.3rem;
   padding: 0.6rem 1.15rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: transparent;
-  color: var(--concept-ink);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(8, 20, 28, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -1086,8 +1063,8 @@ button:disabled {
 
 .concept-more:hover,
 .concept-more:focus-visible {
-  background: rgba(125, 211, 252, 0.14);
-  border-color: rgba(125, 211, 252, 0.5);
+  background: rgba(125, 211, 252, 0.2);
+  border-color: rgba(125, 211, 252, 0.75);
   box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.6);
   outline: none;
 }
@@ -1253,13 +1230,11 @@ button:disabled {
     --concept-gap: 2.5rem;
   }
 
-  .concept-plus {
-    width: 2rem;
-    height: 2rem;
+  .concept-card:nth-child(even) {
+    margin-top: 2rem;
   }
 }
 
-/* Single column drops the plus motif: there is no intersection left to mark. */
 @media (max-width: 767px) {
   .concept-band {
     --concept-gap: 1.5rem;
@@ -1269,9 +1244,12 @@ button:disabled {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .concept-plus,
-  .concept-stage::after {
-    display: none;
+  .concept-card:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .concept-head {
+    margin-bottom: 2.25rem;
   }
 }
 
@@ -2680,6 +2658,56 @@ button:disabled {
 }
 
 /* ============================================================
+   Hero on dark. The silk reads black with its gold ribbon showing, so the hero
+   carries its own ink tokens and the surfaces under the stage match them.
+   Every rule is scoped to the hero section; no other band picks these up.
+   ============================================================ */
+:root {
+  --hero-ink: #f4f8fb;
+  --hero-body: #d7e4ee;
+  --hero-gold: #f5c14e;
+  --hero-gold-soft: rgba(245, 193, 78, 0.10);
+  --hero-gold-hair: rgba(245, 193, 78, 0.32);
+  --hero-hair: rgba(255, 255, 255, 0.12);
+  --hero-surface: #04080d;
+}
+
+.home-page > section:first-child .text-coral {
+  color: var(--hero-gold);
+}
+
+.home-page > section:first-child .hero-ticker {
+  background: var(--hero-surface);
+  border-top-color: var(--hero-hair);
+  border-bottom-color: var(--hero-hair);
+}
+
+.home-page > section:first-child .hero-ticker__item {
+  color: var(--hero-body);
+}
+
+.home-page > section:first-child .hero-ticker__item::after {
+  color: rgba(255, 255, 255, 0.26);
+}
+
+.home-page > section:first-child .hero-capabilities {
+  border-bottom-color: var(--hero-hair);
+}
+
+.home-page > section:first-child .hero-capability {
+  border-left-color: var(--hero-hair);
+  border-top-color: var(--hero-hair);
+}
+
+.home-page > section:first-child .hero-capability__value {
+  color: var(--hero-ink);
+}
+
+.home-page > section:first-child .hero-capability__text {
+  color: var(--hero-body);
+}
+
+/* ============================================================
    Hero close: the service ticker and the engagement-terms band that
    replace the old glass metrics card. Flat surface, hairline rules.
    ============================================================ */
@@ -2796,6 +2824,134 @@ button:disabled {
 
   .hero-capability:first-child {
     border-top: none;
+  }
+}
+
+/* Hero close v2, previewed at ?heroclose=v2 — the same four engagement terms on a rail.
+   Own class family so the live hero-capabilities block underneath it is untouched. */
+.hero-rail {
+  margin-top: 2.75rem;
+  margin-bottom: 4.5rem;
+  border-top: 1px solid var(--hero-hair);
+  border-bottom: 1px solid var(--hero-hair);
+}
+
+.hero-rail__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.9rem;
+  margin: 2.1rem 0 1.7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-rail__list::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(245, 193, 78, 0) 0%,
+    var(--hero-gold-hair) 8%,
+    var(--hero-gold-hair) 92%,
+    rgba(245, 193, 78, 0) 100%);
+}
+
+.hero-rail__item {
+  position: relative;
+}
+
+.hero-rail__node {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--hero-gold);
+  background: var(--hero-surface);
+  box-shadow: 0 0 0 6px var(--hero-surface), 0 0 20px rgba(245, 193, 78, 0.26);
+}
+
+.hero-rail__node::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--hero-gold);
+}
+
+.hero-rail__title {
+  display: block;
+  margin-top: 1.15rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  line-height: 1.25;
+  color: var(--hero-ink);
+}
+
+.hero-rail__text {
+  margin: 0.45rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--hero-body);
+}
+
+/* A horizontal rail cannot span two rows, so the tablet pair keeps the nodes only. */
+@media (max-width: 1023px) {
+  .hero-rail__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1.9rem;
+  }
+
+  .hero-rail__list::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-rail__list {
+    display: block;
+    margin-top: 1.6rem;
+  }
+
+  .hero-rail__list::before {
+    display: block;
+    top: 6px;
+    bottom: 6px;
+    left: 5px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg,
+      rgba(245, 193, 78, 0) 0%,
+      var(--hero-gold-hair) 6%,
+      var(--hero-gold-hair) 94%,
+      rgba(245, 193, 78, 0) 100%);
+  }
+
+  .hero-rail__item {
+    padding-left: 28px;
+  }
+
+  .hero-rail__item + .hero-rail__item {
+    margin-top: 1.4rem;
+  }
+
+  .hero-rail__node {
+    position: absolute;
+    top: 6px;
+    left: 0;
+  }
+
+  .hero-rail__title {
+    margin-top: 0;
   }
 }
 
@@ -3371,149 +3527,182 @@ button:disabled {
 }
 
 /* ============================================================
-   What We Do band: the six service lines set as a letterpress menu —
-   a centred display head over a brass hairline, then numbered entries
-   in ordinal / name / description columns. Rules only, no shells.
+   What We Do band: a staggered tile mosaic on the white surface. Each service line is
+   a tile of generated duotone artwork carrying its ordinal and the name in a chip at
+   the foot of the tile, with the description under it. The artwork is abstract by
+   design: the lines have no client photography to show, so nothing reads as delivered.
    ============================================================ */
-.hp-lux {
-  --lux-gold: #8f6a24;
+.hp-mosaic {
+  --mosaic-panel: #182338;
+  --mosaic-chip: #060a12;
+  --mosaic-edge: rgba(11, 18, 32, 0.08);
+  /* The locked hero's capabilities row has a 4.5rem bottom margin that escapes the
+     section, leaving a 72px body-coloured strip above this band. Cancelling it keeps
+     the white flush with the hero without touching the hero file. */
+  margin-top: -4.5rem;
 }
 
-.hp-lux__head {
-  max-width: 780px;
-  margin: 0 auto 3rem;
-  text-align: center;
+.hp-mosaic__head {
+  max-width: 760px;
+  margin: 0 0 3.2rem;
 }
 
-.hp-lux__eyebrow {
+.hp-mosaic__pill {
+  display: inline-block;
   margin: 0;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid rgba(143, 106, 36, 0.42);
+  border-radius: 999px;
   font-family: var(--font-ui);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--lux-gold);
+  color: #8f6a24;
 }
 
-.hp-lux__title {
-  margin: 0.9rem 0 0;
+.hp-mosaic__title {
+  margin: 1.1rem 0 0;
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(2.35rem, 4.6vw, 3.4rem);
-  line-height: 1.06;
+  font-size: clamp(2.2rem, 3.9vw, 3.1rem);
+  line-height: 1.08;
   letter-spacing: -0.012em;
   color: var(--svc-ink);
 }
 
-/* The band's only ornament: one brass rule, centred under the title. */
-.hp-lux__divider {
-  display: block;
-  width: 76px;
-  height: 1px;
-  margin: 1.35rem auto 1.4rem;
-  background: var(--lux-gold);
-}
-
-.hp-lux__lede {
-  margin: 0 auto;
-  max-width: 66ch;
+.hp-mosaic__lede {
+  margin: 1.2rem 0 0;
+  max-width: 60ch;
   font-size: 1rem;
-  line-height: 1.86;
-  letter-spacing: -0.011em;
-  color: var(--svc-body);
-}
-
-/* Brass opens and closes the index; the entries between carry neutral hairlines.
-   The measure is set here rather than on the prose so the rules end where the text does. */
-.hp-lux__index {
-  max-width: 920px;
-  margin: 0 auto;
-  border-top: 1px solid var(--lux-gold);
-  border-bottom: 1px solid var(--lux-gold);
-}
-
-.hp-lux__entry {
-  display: grid;
-  grid-template-columns: 3.4rem minmax(0, 300px) minmax(0, 1fr);
-  gap: 0 2rem;
-  align-items: start;
-  padding: 2.1rem 0 2.2rem;
-}
-
-.hp-lux__entry + .hp-lux__entry {
-  border-top: 1px solid var(--svc-hairline);
-}
-
-.hp-lux__num {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  color: var(--lux-gold);
-}
-
-.hp-lux__cat {
-  display: block;
-  font-family: var(--font-ui);
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--svc-muted);
-}
-
-.hp-lux__name {
-  margin: 0.55rem 0 0;
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: clamp(1.35rem, 2vw, 1.72rem);
-  line-height: 1.22;
-  letter-spacing: -0.006em;
-  color: var(--svc-ink);
-  text-wrap: balance;
-}
-
-.hp-lux__text {
-  margin: 0;
-  font-size: 0.92rem;
   line-height: 1.85;
   letter-spacing: -0.011em;
   color: var(--svc-body);
 }
 
-.hp-lux__cta {
+.hp-mosaic__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+/* The middle column drops, which is what makes the grid read as a mosaic
+   rather than a card row. */
+.hp-mosaic__tile:nth-child(3n + 2) {
+  margin-top: 2.75rem;
+}
+
+/* Tile = generated duotone artwork under a bottom scrim, with the ordinal and the
+   name chip floated over it. */
+.hp-mosaic__panel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background: var(--mosaic-panel);
+  border: 1px solid var(--mosaic-edge);
+}
+
+.hp-mosaic__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Chips are opaque so they always read; the two scrim layers seat the bottom edge and
+   back the ordinal so brass stays legible over the brightest part of any tile. */
+.hp-mosaic__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(6, 10, 18, 0.62) 0%, rgba(6, 10, 18, 0.16) 38%, rgba(6, 10, 18, 0) 66%),
+    radial-gradient(140px 90px at 6% 4%, rgba(6, 10, 18, 0.8) 0%, rgba(6, 10, 18, 0) 72%);
+}
+
+.hp-mosaic__num {
+  position: absolute;
+  z-index: 1;
+  top: 0.8rem;
+  left: 0.95rem;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--svc-band-eyebrow);
+  text-shadow: 0 1px 3px rgba(6, 10, 18, 0.75);
+}
+
+.hp-mosaic__chip {
+  position: absolute;
+  z-index: 1;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  background: var(--mosaic-chip);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--svc-band-eyebrow);
+}
+
+.hp-mosaic__text {
+  margin: 1.05rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  letter-spacing: -0.008em;
+  color: var(--svc-body);
+}
+
+.hp-mosaic__cta {
   display: flex;
   justify-content: center;
-  margin-top: 2.6rem;
+  margin-top: 3.2rem;
 }
 
 @media (max-width: 1023px) {
-  .hp-lux__head {
-    margin-bottom: 2.2rem;
+  .hp-mosaic__head {
+    margin-bottom: 2.4rem;
   }
 
-  .hp-lux__entry {
-    grid-template-columns: 2.6rem minmax(0, 1fr);
-    gap: 0 1.1rem;
-    padding: 1.5rem 0 1.6rem;
+  .hp-mosaic__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
   }
 
-  /* Without a third column the description drops under the name. */
-  .hp-lux__text {
-    grid-column: 2;
-    margin-top: 0.7rem;
+  .hp-mosaic__tile:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+
+  .hp-mosaic__tile:nth-child(even) {
+    margin-top: 2.25rem;
   }
 }
 
-@media (max-width: 480px) {
-  .hp-lux__entry {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
-    gap: 0 0.9rem;
+@media (max-width: 768px) {
+  /* Column widths here wrap the longer service names onto three or four chip
+     lines; the taller panel keeps the icon its full size instead of squeezed. */
+  .hp-mosaic__panel {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 560px) {
+  .hp-mosaic__tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
   }
 
-  .hp-lux__lede {
-    font-size: 0.95rem;
+  .hp-mosaic__tile:nth-child(even) {
+    margin-top: 0;
   }
 }
 

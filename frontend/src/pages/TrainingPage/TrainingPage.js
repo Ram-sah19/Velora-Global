@@ -130,26 +130,6 @@ export default function TrainingPage({ activeRole, onApplySuccess, currentUser }
           ))}
         </dl>
 
-        <section className="ip-notice" aria-labelledby="tp-offer-title">
-          <p className="ip-label">Dashain &amp; Tihar Offer</p>
-          <h2 id="tp-offer-title" className="ip-notice__title">Up to 40% off program fees</h2>
-          <p className="ip-notice__note">
-            Enrol in any guided training program during the Dashain–Tihar season and the festival
-            discount is applied to the published fee, which runs from NPR 1,999 to NPR 11,999
-            depending on the stack. Mention the festival offer in your application form and the
-            final fee is confirmed with you before any payment.
-          </p>
-          <div className="ip-notice__foot">
-            <button
-              type="button"
-              className="svc-btn svc-btn--primary"
-              onClick={() => { window.open(GOOGLE_FORM_URL, '_blank'); }}
-            >
-              Apply with festival discount
-            </button>
-          </div>
-        </section>
-
         <form className="ip-search" role="search" onSubmit={handleSearchSubmit}>
           <label className="visually-hidden" htmlFor="training-search">
             Search training tracks by domain, language, or tech stack

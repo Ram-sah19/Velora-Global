@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import HeroCloseV2 from './HeroCloseV2';
 
 // Each line traces to a deliverable already described on /services: e-commerce and business
 // sites, customer portals, booking platforms, dashboards and business management systems.
@@ -26,6 +27,7 @@ const CAPABILITIES = [
 ];
 
 export default function HeroSection({ onExploreClick, onTrainingClick, onServicesClick }) {
+  const heroCloseV2 = new URLSearchParams(window.location.search).get('heroclose') === 'v2';
   // Premium entrance animation — triggers once on mount
   const [heroReady, setHeroReady] = useState(false);
   useEffect(() => {
@@ -233,7 +235,7 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
   return (
     <section style={{
       position: 'relative',
-      background: 'transparent',
+      background: 'var(--hero-surface)',
       padding: 0
     }}>
 
@@ -249,7 +251,7 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
         padding: 0
       }}>
 
-        {/* ── Cinematic Mountain Horizon Hero Background Image ─────────── */}
+        {/* ── Gold Silk Backdrop, scrimmed so the light hero copy stays readable ─────── */}
         <div 
           aria-hidden="true" 
           style={{
@@ -260,8 +262,8 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
             bottom: 0,
             zIndex: 0,
             backgroundImage: `
-              linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 100%),
-              url('/images/background.webp')
+              linear-gradient(180deg, rgba(4, 10, 16, 0.36) 0%, rgba(4, 10, 16, 0.54) 22%, rgba(3, 8, 13, 0.59) 45%, rgba(3, 8, 13, 0.59) 62%, rgba(4, 10, 16, 0.52) 80%, rgba(4, 10, 16, 0.34) 100%),
+              url('/media/hero-silk.webp')
             `,
             backgroundSize: 'cover',
             backgroundPosition: 'center 22%',
@@ -274,14 +276,14 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
         <div aria-hidden="true" style={{
           position: 'absolute', top: '-5%', left: '-5%', zIndex: 0, pointerEvents: 'none',
           width: 550, height: 550, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(37,99,235,0.14) 0%, rgba(37,99,235,0.04) 45%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(245,193,78,0.16) 0%, rgba(245,193,78,0.05) 45%, transparent 70%)',
           filter: 'blur(28px)',
           animation: 'vgOrb1 14s ease-in-out infinite alternate',
         }} />
         <div aria-hidden="true" style={{
           position: 'absolute', top: '-10%', right: '-8%', zIndex: 0, pointerEvents: 'none',
           width: 520, height: 520, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,107,107,0.16) 0%, rgba(255,107,107,0.03) 48%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255,196,120,0.15) 0%, rgba(255,196,120,0.04) 48%, transparent 70%)',
           filter: 'blur(30px)',
           animation: 'vgOrb2 17s ease-in-out infinite alternate',
         }} />
@@ -328,16 +330,16 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
                 <div style={{ marginBottom: '0.85rem', ...reveal(0) }}>
                   <span style={{
                     fontSize: '0.75rem',
-                    color: '#2563eb',
+                    color: 'var(--hero-ink)',
                     fontWeight: '800',
                     textTransform: 'uppercase',
                     letterSpacing: '0.12em',
-                    background: 'rgba(239, 246, 255, 0.90)',
+                    background: 'var(--hero-gold-soft)',
                     backdropFilter: 'blur(8px)',
                     WebkitBackdropFilter: 'blur(8px)',
                     padding: '0.3rem 0.95rem',
                     borderRadius: '9999px',
-                    border: '1px solid rgba(219, 234, 254, 0.9)',
+                    border: '1px solid var(--hero-gold-hair)',
                     display: 'inline-block'
                   }}>
                     GLOBAL ENTERPRISE IT & AI SOLUTIONS
@@ -350,10 +352,10 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
                   lineHeight: '1.2',
                   fontFamily: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
                   fontWeight: '500',
-                  color: '#0a2540',
+                  color: 'var(--hero-ink)',
                   marginBottom: '1rem',
                   letterSpacing: '-0.01em',
-                  textShadow: '0 1px 12px rgba(255, 255, 255, 0.6)',
+                  textShadow: '0 1px 14px rgba(0, 0, 0, 0.55)',
                   ...reveal(100)
                 }}>
                   Enterprise Software & AI. <br />
@@ -363,12 +365,12 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
                 {/* Subtitle — delay 200ms */}
                 <p style={{
                   fontSize: '0.98rem',
-                  color: '#1e293b',
+                  color: 'var(--hero-body)',
                   fontWeight: '500',
                   marginBottom: '1.75rem',
                   maxWidth: '560px',
                   lineHeight: '1.6',
-                  textShadow: '0 1px 4px rgba(255, 255, 255, 0.8)',
+                  textShadow: '0 1px 10px rgba(0, 0, 0, 0.5)',
                   ...reveal(200)
                 }}>
                   Delivering production-grade web applications, cross-platform mobile platforms, and AI automation for corporate clients across the <strong>USA, Nepal, and international markets</strong> — powered by an elite engineering talent academy.
@@ -427,19 +429,19 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
                         padding: '0.75rem 1.75rem',
                         fontSize: '0.92rem',
                         fontWeight: '800',
-                        color: '#0a2540',
-                        background: '#e2e8f0',
-                        border: '1px solid rgba(255, 255, 255, 0.5)',
+                        color: 'var(--hero-ink)',
+                        background: 'rgba(255, 255, 255, 0.08)',
+                        border: '1px solid var(--hero-gold-hair)',
                         borderRadius: '9999px',
                         cursor: 'pointer',
-                        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.1)',
+                        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)',
                         transition: 'all 0.18s ease',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.45rem'
                       }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 22px rgba(0, 0, 0, 0.15)'; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.background = '#e2e8f0'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.1)'; }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.16)'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(0, 0, 0, 0.45)'; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(0, 0, 0, 0.35)'; }}
                     >
                       Enterprise Solutions ➔
                     </button>
@@ -471,15 +473,15 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
             <div style={{ marginBottom: '0.85rem' }}>
               <span style={{
                 fontSize: '0.75rem',
-                color: '#2563eb',
+                color: 'var(--hero-ink)',
                 fontWeight: '800',
                 textTransform: 'uppercase',
                 letterSpacing: '0.12em',
-                background: 'rgba(255, 255, 255, 0.75)',
+                background: 'var(--hero-gold-soft)',
                 backdropFilter: 'blur(12px)',
                 padding: '0.3rem 0.95rem',
                 borderRadius: '9999px',
-                border: '1px solid rgba(255, 255, 255, 0.9)',
+                border: '1px solid var(--hero-gold-hair)',
                 display: 'inline-block'
               }}>
                 ENTERPRISE SOFTWARE SOLUTIONS
@@ -490,24 +492,24 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
               fontSize: 'clamp(1.55rem, 3.2vw, 2.35rem)',
               fontFamily: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
               fontWeight: '500',
-              color: '#0a2540',
+              color: 'var(--hero-ink)',
               lineHeight: '1.25',
               letterSpacing: '-0.01em',
               marginBottom: '0.85rem',
-              textShadow: '0 2px 16px rgba(255, 255, 255, 0.95), 0 1px 4px rgba(255, 255, 255, 0.8)'
+              textShadow: '0 2px 22px rgba(0, 0, 0, 0.7), 0 1px 6px rgba(0, 0, 0, 0.55)'
             }}>
               Tailored Web, Mobile & AI Solutions for <br />
-              <span style={{ color: '#ff5252', textShadow: '0 0 24px rgba(255, 82, 82, 0.35)' }}>
+              <span style={{ color: 'var(--hero-gold)', textShadow: '0 0 26px rgba(245, 193, 78, 0.32)' }}>
                 Modern Global Businesses.
               </span>
             </h2>
 
             <p style={{
               fontSize: 'clamp(0.95rem, 1.4vw, 1.12rem)',
-              color: '#1e293b',
+              color: 'var(--hero-body)',
               fontWeight: '600',
               lineHeight: '1.55',
-              textShadow: '0 1px 6px rgba(255, 255, 255, 0.9)'
+              textShadow: '0 1px 12px rgba(0, 0, 0, 0.55)'
             }}>
               We engineer custom SaaS architectures, high-concurrency cloud systems, and native mobile apps with enterprise precision.
             </p>
@@ -534,15 +536,15 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
             <div style={{ marginBottom: '0.85rem' }}>
               <span style={{
                 fontSize: '0.75rem',
-                color: '#ff5252',
+                color: 'var(--hero-ink)',
                 fontWeight: '800',
                 textTransform: 'uppercase',
                 letterSpacing: '0.12em',
-                background: 'rgba(255, 255, 255, 0.75)',
+                background: 'var(--hero-gold-soft)',
                 backdropFilter: 'blur(12px)',
                 padding: '0.3rem 0.95rem',
                 borderRadius: '9999px',
-                border: '1px solid rgba(255, 255, 255, 0.9)',
+                border: '1px solid var(--hero-gold-hair)',
                 display: 'inline-block'
               }}>
                 GLOBAL CLIENT DELIVERIES
@@ -553,21 +555,21 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
               fontSize: 'clamp(1.55rem, 3.2vw, 2.35rem)',
               fontFamily: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
               fontWeight: '500',
-              color: '#0a2540',
+              color: 'var(--hero-ink)',
               lineHeight: '1.25',
               letterSpacing: '-0.01em',
               marginBottom: '0.85rem',
-              textShadow: '0 2px 16px rgba(255, 255, 255, 0.95), 0 1px 4px rgba(255, 255, 255, 0.8)'
+              textShadow: '0 2px 22px rgba(0, 0, 0, 0.7), 0 1px 6px rgba(0, 0, 0, 0.55)'
             }}>
-              Shipping production software for corporate clients in the <span style={{ color: '#ff5252', textShadow: '0 0 24px rgba(255, 82, 82, 0.35)' }}>USA, Nepal & International Markets</span>.
+              Shipping production software for corporate clients in the <span style={{ color: 'var(--hero-gold)', textShadow: '0 0 26px rgba(245, 193, 78, 0.32)' }}>USA, Nepal & International Markets</span>.
             </h2>
 
             <p style={{
               fontSize: 'clamp(0.95rem, 1.4vw, 1.12rem)',
-              color: '#1e293b',
+              color: 'var(--hero-body)',
               fontWeight: '600',
               lineHeight: '1.55',
-              textShadow: '0 1px 6px rgba(255, 255, 255, 0.9)'
+              textShadow: '0 1px 12px rgba(0, 0, 0, 0.55)'
             }}>
               From scalable cloud platforms to custom LLM chatbots and enterprise business automation.
             </p>
@@ -594,15 +596,15 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
             <div style={{ marginBottom: '0.85rem' }}>
               <span style={{
                 fontSize: '0.75rem',
-                color: '#059669',
+                color: 'var(--hero-ink)',
                 fontWeight: '800',
                 textTransform: 'uppercase',
                 letterSpacing: '0.12em',
-                background: 'rgba(255, 255, 255, 0.75)',
+                background: 'var(--hero-gold-soft)',
                 backdropFilter: 'blur(12px)',
                 padding: '0.3rem 0.95rem',
                 borderRadius: '9999px',
-                border: '1px solid rgba(255, 255, 255, 0.9)',
+                border: '1px solid var(--hero-gold-hair)',
                 display: 'inline-block'
               }}>
                 HIGH-CALIBER TALENT ECOSYSTEM
@@ -613,23 +615,23 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
               fontSize: 'clamp(1.55rem, 3.2vw, 2.35rem)',
               fontFamily: "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
               fontWeight: '500',
-              color: '#0a2540',
+              color: 'var(--hero-ink)',
               lineHeight: '1.25',
               letterSpacing: '-0.01em',
               marginBottom: '0.85rem',
-              textShadow: '0 2px 16px rgba(255, 255, 255, 0.95), 0 1px 4px rgba(255, 255, 255, 0.8)'
+              textShadow: '0 2px 22px rgba(0, 0, 0, 0.7), 0 1px 6px rgba(0, 0, 0, 0.55)'
             }}>
-              <span style={{ color: '#2563eb', textShadow: '0 0 24px rgba(37, 99, 235, 0.35)' }}>USA & Global Delivery</span> • 
-              <span style={{ color: '#0a2540' }}> 50+ Active Engineers</span> • 
-              <span style={{ color: '#ff5252', textShadow: '0 0 24px rgba(255, 82, 82, 0.35)' }}> 100+ Trained & Placed Developers.</span>
+              <span style={{ color: 'var(--hero-gold)', textShadow: '0 0 26px rgba(245, 193, 78, 0.32)' }}>USA & Global Delivery</span> • 
+              <span style={{ color: 'var(--hero-ink)' }}> 50+ Active Engineers</span> • 
+              <span style={{ color: 'var(--hero-gold)', textShadow: '0 0 26px rgba(245, 193, 78, 0.32)' }}> 100+ Trained & Placed Developers.</span>
             </h2>
 
             <p style={{
               fontSize: 'clamp(0.95rem, 1.4vw, 1.12rem)',
-              color: '#1e293b',
+              color: 'var(--hero-body)',
               fontWeight: '600',
               lineHeight: '1.55',
-              textShadow: '0 1px 6px rgba(255, 255, 255, 0.9)'
+              textShadow: '0 1px 12px rgba(0, 0, 0, 0.55)'
             }}>
               Combining founder-led engineering excellence with an agile global talent pipeline.
             </p>
@@ -647,13 +649,13 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
-            background: 'rgba(255, 255, 255, 0.75)',
+            background: 'rgba(6, 12, 20, 0.55)',
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
             padding: '0.4rem 0.95rem',
             borderRadius: '9999px',
-            border: '1px solid rgba(255, 255, 255, 0.85)',
-            boxShadow: '0 4px 18px rgba(0, 0, 0, 0.06)'
+            border: '1px solid rgba(255, 255, 255, 0.16)',
+            boxShadow: '0 4px 18px rgba(0, 0, 0, 0.4)'
           }}>
             {[0, 1, 2, 3].map((step) => (
               <button
@@ -664,7 +666,7 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
                   width: (storyStep === step || (storyStep >= 3 && step === 3)) ? '20px' : '7px',
                   height: '7px',
                   borderRadius: '9999px',
-                  background: (storyStep === step || (storyStep >= 3 && step === 3)) ? '#2563eb' : '#94a3b8',
+                  background: (storyStep === step || (storyStep >= 3 && step === 3)) ? 'var(--hero-gold)' : 'rgba(255, 255, 255, 0.38)',
                   border: 'none',
                   padding: 0,
                   cursor: 'pointer',
@@ -678,6 +680,7 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
       </div>
 
       {/* ── TICKER: the kinds of systems built here, running left to right ── */}
+      {!heroCloseV2 && (
       <div className="hero-ticker" aria-hidden="true">
         <div className="hero-ticker__track">
           {[0, 1].map((copy) => (
@@ -691,8 +694,10 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
           ))}
         </div>
       </div>
+      )}
 
       {/* ── ENGAGEMENT TERMS: what buying from us looks like, no counts ── */}
+      {heroCloseV2 ? <HeroCloseV2 /> : (
       <div className="container hero-capabilities" style={{ position: 'relative', zIndex: 1 }}>
         {CAPABILITIES.map((item) => (
           <div className="hero-capability" key={item.title}>
@@ -701,6 +706,7 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
           </div>
         ))}
       </div>
+      )}
 
     </section>
   );

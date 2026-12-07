@@ -28,14 +28,23 @@ export default function CertificateModal({ certificate, onClose }) {
 
   const { certificateId, studentName, programTitle, duration, issueDate, grade } = certificate;
   const verifyUrl = `${ORG_FACTS.url}/verify/${certificateId}`;
-  const domain = (certificate.domain || programTitle || '')
+  const designation = certificate.designation || '';
+  const field = (certificate.domain || programTitle || '')
     .replace(/\s+(internship|program|training)$/i, '')
+    .replace(/\s+(intern|executive|associate)$/i, '')
     .replace(/Developer$/i, 'Development');
 
+  const notes = {
+    'Business Development Intern': `During the internship, the recipient gained hands-on experience in ${field.toLowerCase()}, contributed to real-world projects, and developed valuable skills in a professional environment under the guidance of the ${ORG_FACTS.name} team.`,
+    'Business Associate': `During the internship, the recipient worked as a Business Associate within the ${field.toLowerCase()} function, contributed to real-world projects, and developed practical client communication and reporting skills under the guidance of the ${ORG_FACTS.name} team.`,
+    'Business Executive': `During the internship, the recipient served as a Business Executive, drove ${field.toLowerCase()} activity from outreach to closure, contributed to real-world projects, and coordinated day-to-day delivery under the guidance of the ${ORG_FACTS.name} team.`
+  };
+  const note = notes[designation] || notes['Business Development Intern'];
+
   const facts = [
-    { label: 'Internship Domain', value: domain, paths: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 12h18" /></>) },
+    { label: 'Internship Domain', value: field, paths: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 12h18" /></>) },
     { label: 'Duration', value: duration, paths: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></>) },
-    { label: 'Program', value: 'Internship Program', paths: (<><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Z" /><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4" /><path d="M22 8.5V14" /></>) },
+    { label: 'Designation', value: designation || 'Internship Program', paths: (<><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Z" /><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4" /><path d="M22 8.5V14" /></>) },
     { label: 'Issued on', value: issuedOn(issueDate), paths: (<><circle cx="12" cy="9" r="5" /><path d="M9 13.4 7.5 21l4.5-2.6L16.5 21 15 13.4" /></>) }
   ];
 
@@ -135,11 +144,7 @@ export default function CertificateModal({ certificate, onClose }) {
             ))}
           </dl>
 
-          <p className="cert-note">
-            During the internship, the recipient gained hands-on experience in {domain.toLowerCase()},
-            contributed to real-world projects, and developed valuable skills in a professional
-            environment under the guidance of the {ORG_FACTS.name} team.
-          </p>
+          <p className="cert-note">{note}</p>
 
           <div className="cert-foot">
             <p className="cert-motto">
