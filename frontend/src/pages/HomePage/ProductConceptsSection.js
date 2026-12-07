@@ -68,6 +68,13 @@ const CONCEPTS = [
   }
 ];
 
+const CONCEPT_IMAGES = {
+  1: '/media/concept-circle.jpg',
+  2: '/media/concept-education.jpg',
+  3: '/media/concept-dining.jpg',
+  4: '/media/concept-commerce.jpg'
+};
+
 export default function ProductConceptsSection({ onConsultationClick }) {
   const [activeId, setActiveId] = useState(null);
   const [isClosing, setIsClosing] = useState(false);
@@ -99,23 +106,25 @@ export default function ProductConceptsSection({ onConsultationClick }) {
           </p>
         </div>
 
-        <div className="concept-stage">
-          <div className="concept-grid">
-            {CONCEPTS.map((concept, idx) => (
-              <article key={concept.id} className="concept-card">
-                <span className="concept-index" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
-                <span className="concept-sector">{concept.sector}</span>
+        <div className="concept-grid">
+          {CONCEPTS.map((concept) => (
+            <article key={concept.id} className="concept-card">
+              <div className="concept-copy">
+                <p className="concept-sector">{concept.sector}</p>
                 <h3 className="concept-card-title">{concept.title}</h3>
-                <p className="concept-region">{concept.region}</p>
                 <p className="concept-tagline">{concept.tagline}</p>
+              </div>
 
-                <div className="concept-tags">
-                  {concept.stack.slice(0, 3).map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                  {concept.stack.length > 3 && <span>+{concept.stack.length - 3}</span>}
-                </div>
-
+              <div className="concept-media">
+                <img
+                  className="concept-image"
+                  src={CONCEPT_IMAGES[concept.id]}
+                  alt=""
+                  width="900"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <button
                   type="button"
                   className="concept-more"
@@ -128,15 +137,9 @@ export default function ProductConceptsSection({ onConsultationClick }) {
                     <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
-              </article>
-            ))}
-          </div>
-
-          <span className="concept-plus" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M7 1.5v11M1.5 7h11" stroke="#7dd3fc" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-          </span>
+              </div>
+            </article>
+          ))}
         </div>
 
         {onConsultationClick && (

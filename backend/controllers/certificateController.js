@@ -4,6 +4,9 @@ const Certificate = require('../models/Certificate');
 // already printed on the paper certificate.
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{3,31}$/;
 
+// The only designations the certificate sheet prints a note for.
+const DESIGNATIONS = ['Business Development Intern', 'Business Executive', 'Business Associate'];
+
 exports.getCertificates = async (req, res) => {
   try {
     const { studentId } = req.query;
@@ -52,12 +55,15 @@ exports.verifyCertificate = async (req, res) => {
 
 exports.createCertificate = async (req, res) => {
   try {
-    const { certificateId, studentName, programTitle, duration, issueDate } = req.body;
+    const { certificateId, studentName, designation, programTitle, duration, issueDate } = req.body;
 
-    const missing = ['certificateId', 'studentName', 'programTitle', 'duration', 'issueDate']
+    const missing = ['certificateId', 'studentName', 'designation', 'programTitle', 'duration', 'issueDate']
       .filter(key => !String(req.body[key] || '').trim());
     if (missing.length) {
       return res.status(400).json({ error: `Missing required field(s): ${missing.join(', ')}` });
+    }
+    if (!DESIGNATIONS.includes(designation.trim())) {
+      return res.status(400).json({ error: 'Designation must be one of: ' + DESIGNATIONS.join(', ') + '.' });
     }
     if (!ID_PATTERN.test(certificateId)) {
       return res.status(400).json({ error: 'Certificate number must use letters, numbers and dashes (4-32 characters).' });
@@ -74,6 +80,7 @@ exports.createCertificate = async (req, res) => {
     const created = await Certificate.create({
       certificateId,
       studentName,
+      designation: designation.trim(),
       programTitle,
       duration,
       issueDate,

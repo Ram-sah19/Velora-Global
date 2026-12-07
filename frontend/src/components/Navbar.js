@@ -288,7 +288,7 @@ export default function Navbar({
   const isTransparent = activeTab === 'home' && !isScrolled;
 
   return (
-    <nav aria-label="Primary" style={{
+    <nav aria-label="Primary" className={isTransparent ? 'nav-over-hero' : undefined} style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -317,7 +317,7 @@ export default function Navbar({
           }}
           style={{ cursor: 'pointer', display: 'inline-flex' }}
         >
-          <VeloraLogo width={44} height={44} textColor="#0b0f19" />
+          <VeloraLogo width={44} height={44} textColor={isTransparent ? '#f4f8fb' : '#0b0f19'} />
         </a>
 
         {/* Standard Navigation Tabs (Desktop Only) */}
@@ -617,9 +617,9 @@ export default function Navbar({
               width: '2.5rem',
               height: '2.5rem',
               borderRadius: '9999px',
-              border: '1px solid #cbd5e1',
-              background: '#ffffff',
-              color: '#0b0f19',
+              border: isTransparent ? '1px solid rgba(255, 255, 255, 0.24)' : '1px solid #cbd5e1',
+              background: isTransparent ? 'rgba(255, 255, 255, 0.10)' : '#ffffff',
+              color: isTransparent ? '#f4f8fb' : '#0b0f19',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',

@@ -4,6 +4,8 @@ import { showToast } from '../../components/NotificationToast';
 
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{3,31}$/;
 
+const DESIGNATIONS = ['Business Development Intern', 'Business Executive', 'Business Associate'];
+
 const LABEL = { display: 'block', fontSize: '0.85rem', color: '#475569', marginBottom: '0.35rem', fontWeight: 700 };
 const INPUT = { width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.95rem', color: '#0b0f19', background: '#ffffff', boxSizing: 'border-box' };
 const TILE = { textAlign: 'center', padding: '0.5rem 1rem', background: '#f8fafc', borderRadius: '10px', border: '1px solid #e2e8f0', minWidth: '92px' };
@@ -31,6 +33,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
   const [form, setForm] = useState({
     certificateId: '',
     studentName: '',
+    designation: DESIGNATIONS[0],
     programTitle: '',
     duration: '',
     issueDate: new Date().toISOString().slice(0, 10)
@@ -61,6 +64,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
       const res = await api.createCertificate({
         certificateId,
         studentName: form.studentName.trim(),
+        designation: form.designation,
         programTitle: form.programTitle.trim(),
         duration: form.duration.trim(),
         issueDate: form.issueDate
@@ -193,6 +197,15 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
                   <div>
                     <label htmlFor="cert-name" style={LABEL}>Recipient name *</label>
                     <input id="cert-name" type="text" required value={form.studentName} onChange={set('studentName')} placeholder="As it should appear on the certificate" style={INPUT} />
+                  </div>
+
+                  <div>
+                    <label htmlFor="cert-designation" style={LABEL}>Designation *</label>
+                    <select id="cert-designation" required value={form.designation} onChange={set('designation')} style={INPUT}>
+                      {DESIGNATIONS.map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>

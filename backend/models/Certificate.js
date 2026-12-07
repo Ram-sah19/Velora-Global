@@ -5,6 +5,7 @@ const certificateSchema = new mongoose.Schema({
   // Hand-issued certificates have no student account behind them.
   studentId: { type: String, default: '' },
   studentName: { type: String, required: true },
+  designation: { type: String, default: '' },
   programTitle: { type: String },
   domain: { type: String },
   issueDate: { type: String },
