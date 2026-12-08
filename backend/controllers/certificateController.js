@@ -4,9 +4,6 @@ const Certificate = require('../models/Certificate');
 // already printed on the paper certificate.
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{3,31}$/;
 
-// The only designations the certificate sheet prints a note for.
-const DESIGNATIONS = ['Business Development Intern', 'Business Executive', 'Business Associate'];
-
 exports.getCertificates = async (req, res) => {
   try {
     const { studentId } = req.query;
@@ -61,9 +58,6 @@ exports.createCertificate = async (req, res) => {
       .filter(key => !String(req.body[key] || '').trim());
     if (missing.length) {
       return res.status(400).json({ error: `Missing required field(s): ${missing.join(', ')}` });
-    }
-    if (!DESIGNATIONS.includes(designation.trim())) {
-      return res.status(400).json({ error: 'Designation must be one of: ' + DESIGNATIONS.join(', ') + '.' });
     }
     if (!ID_PATTERN.test(certificateId)) {
       return res.status(400).json({ error: 'Certificate number must use letters, numbers and dashes (4-32 characters).' });
