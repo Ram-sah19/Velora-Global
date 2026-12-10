@@ -127,7 +127,7 @@ Applications are collected through Google Forms and reviewed by the leadership t
 - **Agent Skills Index**: https://velora-global.online/.well-known/agent-skills/index.json
 - **API Catalog (RFC 9727)**: https://velora-global.online/.well-known/api-catalog
 - **OpenAPI 3.0 Specification**: https://velora-global.online/openapi.json
-- **Certificate Verification**: GET https://velora-global.online/api/certificates/verify/{certificateId} — returns the certificate ID, recipient name, program, issue date and duration on record.
+- **Certificate Verification**: GET https://velora-global.online/api/certificates/verify/{certificateId} — returns the certificate ID, recipient name, certificate type, program, issue date, duration and issuing office on record.
 `;
 
 app.use((req, res, next) => {

@@ -7,7 +7,7 @@
       "version": "1.0.0",
       "description": "Verify a Velora Global certificate ID against the public verification endpoint and read the record held against it.",
       "url": "https://velora-global.online/.well-known/agent-skills/verify-certificate/SKILL.md",
-      "digest": "sha256:975e86e97fa2e726f20ef9fe7520fbde74f8883853b1e7ddb75334a20fe7752d"
+      "digest": "sha256:41253b7973bdda7235191e3a64c7aa7e767ad587f007fb42d21141b252faeee6"
     },
     {
       "name": "explore-internships",

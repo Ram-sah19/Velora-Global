@@ -6,6 +6,8 @@ const certificateSchema = new mongoose.Schema({
   studentId: { type: String, default: '' },
   studentName: { type: String, required: true },
   designation: { type: String, default: '' },
+  certificateType: { type: String, default: 'Internship' },
+  branch: { type: String, default: '' },
   programTitle: { type: String },
   domain: { type: String },
   issueDate: { type: String },

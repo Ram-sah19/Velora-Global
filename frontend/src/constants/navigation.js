@@ -81,5 +81,5 @@ export const pageRobots = {
  */
 export const verifyPageMeta = (certificateId) => ({
   title: `Certificate Verification ${certificateId} | Velora Global`,
-  description: `Checks the certificate record Velora Global holds against ${certificateId}: recipient, program, duration and issue date.`
+  description: `Checks the certificate record Velora Global holds against ${certificateId}: recipient, type, program, duration, issue date and issuing office.`
 });

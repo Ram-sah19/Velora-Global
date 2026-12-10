@@ -5,7 +5,7 @@ description: Verify a Velora Global internship or training certificate by checki
 
 # Verify Certificate Skill
 
-Use this skill to confirm whether a certificate ID was issued by Velora Global, and to read the record held against it: recipient, program, issue date and duration.
+Use this skill to confirm whether a certificate ID was issued by Velora Global, and to read the record held against it: recipient, type, program, issue date, duration and issuing office.
 
 The endpoint is a lookup service. It returns the record on file; it does not return a cryptographic signature or proof of authenticity beyond that record.
 
@@ -30,6 +30,8 @@ Field names and nesting match the live payload; the values below are illustrativ
   "certificate": {
     "certificateId": "VG-2026-88491",
     "name": "Certificate Recipient",
+    "type": "Internship",
+    "branch": "Kathmandu Head Office",
     "program": "Full Stack Development Internship",
     "duration": "8 Weeks",
     "issuedDate": "2026-08-05",

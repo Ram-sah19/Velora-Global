@@ -29,26 +29,33 @@ export default function CertificateModal({ certificate, onClose }) {
   const { certificateId, studentName, programTitle, duration, issueDate, grade } = certificate;
   const verifyUrl = `${ORG_FACTS.url}/verify/${certificateId}`;
   const designation = certificate.designation || '';
+  const isTraining = (certificate.certificateType || 'Internship') === 'Training';
+  const period = isTraining ? 'training programme' : 'internship';
   const field = (certificate.domain || programTitle || '')
     .replace(/\s+(internship|program|training)$/i, '')
     .replace(/\s+(intern|executive|associate)$/i, '')
     .replace(/Developer$/i, 'Development');
 
   const notes = {
-    'Business Development Intern': `During the internship, the recipient gained hands-on experience in ${field.toLowerCase()}, contributed to real-world projects, and developed valuable skills in a professional environment under the guidance of the ${ORG_FACTS.name} team.`,
-    'Business Associate': `During the internship, the recipient worked as a Business Associate within the ${field.toLowerCase()} function, contributed to real-world projects, and developed practical client communication and reporting skills under the guidance of the ${ORG_FACTS.name} team.`,
-    'Business Executive': `During the internship, the recipient served as a Business Executive, drove ${field.toLowerCase()} activity from outreach to closure, contributed to real-world projects, and coordinated day-to-day delivery under the guidance of the ${ORG_FACTS.name} team.`
+    'Business Development Intern': `During the ${period}, the recipient gained hands-on experience in ${field.toLowerCase()}, contributed to real-world projects, and developed valuable skills in a professional environment under the guidance of the ${ORG_FACTS.name} team.`,
+    'Business Associate': `During the ${period}, the recipient worked as a Business Associate within the ${field.toLowerCase()} function, contributed to real-world projects, and developed practical client communication and reporting skills under the guidance of the ${ORG_FACTS.name} team.`,
+    'Business Executive': `During the ${period}, the recipient served as a Business Executive, drove ${field.toLowerCase()} activity from outreach to closure, contributed to real-world projects, and coordinated day-to-day delivery under the guidance of the ${ORG_FACTS.name} team.`,
+    'Digital Marketing Intern': `During the ${period}, the recipient gained hands-on experience in ${field.toLowerCase()}, managed the TikTok, Instagram and Facebook pages, contributed to campaign planning and delivery, and developed content and reporting skills under the guidance of the ${ORG_FACTS.name} team.`
   };
-  const note = notes[designation] || notes['Business Development Intern'];
+  const generic = `During the ${period}, the recipient served as ${designation}, gained hands-on experience in ${field.toLowerCase()}, contributed to real-world projects, and developed valuable skills in a professional environment under the guidance of the ${ORG_FACTS.name} team.`;
+  const note = Object.prototype.hasOwnProperty.call(notes, designation)
+    ? notes[designation]
+    : (designation ? generic : notes['Business Development Intern']);
 
   const facts = [
-    { label: 'Internship Domain', value: field, paths: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 12h18" /></>) },
+    { label: isTraining ? 'Training Domain' : 'Internship Domain', value: field, paths: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M3 12h18" /></>) },
     { label: 'Duration', value: duration, paths: (<><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></>) },
-    { label: 'Designation', value: designation || 'Internship Program', paths: (<><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Z" /><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4" /><path d="M22 8.5V14" /></>) },
+    { label: 'Designation', value: designation || (isTraining ? 'Training Program' : 'Internship Program'), paths: (<><path d="M2 8.5 12 4l10 4.5L12 13 2 8.5Z" /><path d="M6 10.6V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4" /><path d="M22 8.5V14" /></>) },
     { label: 'Issued on', value: issuedOn(issueDate), paths: (<><circle cx="12" cy="9" r="5" /><path d="M9 13.4 7.5 21l4.5-2.6L16.5 21 15 13.4" /></>) }
   ];
 
-  // Rasterized at the print base unit, so the file matches the printed page.
+  // html-to-image bakes each element's computed lengths into the clone, so overriding --u here
+  // would enlarge the canvas without enlarging the sheet — cream bands on the right and bottom.
   async function downloadCertificate() {
     setSaving(true);
     try {
@@ -57,14 +64,10 @@ export default function CertificateModal({ certificate, onClose }) {
         import('./certificatePdf')
       ]);
       const sheet = sheetRef.current;
-      const scale = 14.6 / parseFloat(getComputedStyle(sheet).fontSize);
       const dataUrl = await toJpeg(sheet, {
         pixelRatio: 3,
         quality: 0.95,
-        backgroundColor: '#f8f4ea',
-        width: Math.round(sheet.offsetWidth * scale),
-        height: Math.round(sheet.offsetHeight * scale),
-        style: { '--u': '14.6px' }
+        backgroundColor: '#f8f4ea'
       });
       const image = new Image();
       await new Promise((resolve, reject) => {
@@ -75,7 +78,7 @@ export default function CertificateModal({ certificate, onClose }) {
       const url = URL.createObjectURL(pdfFromJpeg(dataUrl, image.naturalWidth, image.naturalHeight));
       const link = document.createElement('a');
       link.href = url;
-      link.download = `velora-internship-certificate-${certificateId}.pdf`;
+      link.download = `velora-${isTraining ? 'training' : 'internship'}-certificate-${certificateId}.pdf`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch {
@@ -122,7 +125,7 @@ export default function CertificateModal({ certificate, onClose }) {
             </p>
           </div>
 
-          <p className="cert-title" id="certificate-title">Certificate of Internship</p>
+          <p className="cert-title" id="certificate-title">Certificate of {isTraining ? 'Training' : 'Internship'}</p>
           <p className="cert-subtitle">Completion</p>
 
           <p className="cert-presented">This certificate is proudly presented to</p>
@@ -160,7 +163,7 @@ export default function CertificateModal({ certificate, onClose }) {
                 <p className="cert-verify-title">Verify this Certificate</p>
                 <p className="cert-verify-meta">
                   {icon(<><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z" /><path d="M9 12l2 2 4-4" /></>)}
-                  <span>Certificate ID: {certificateId} &nbsp;&bull;&nbsp; Issued: {issuedOn(issueDate)}</span>
+                  <span>Certificate ID: {certificateId} &nbsp;&bull;&nbsp; Issued: {issuedOn(issueDate)}{certificate.branch ? <>&nbsp;&bull;&nbsp;{certificate.branch}</> : null}</span>
                 </p>
               </div>
             </div>

@@ -92,7 +92,7 @@ export const PRIVACY_SECTIONS = [
   {
     heading: '10. What the Public Verification Record Shows',
     paragraphs: [
-      'When an employer or university checks a certificate ID against our public verification endpoint, the record returns the certificate ID, recipient name, program, issue date and duration. Contact details such as email address, phone number or home address are not part of that public record.'
+      'When an employer or university checks a certificate ID against our public verification endpoint, the record returns the certificate ID, recipient name, certificate type, program, issue date, duration and issuing office. Contact details such as email address, phone number or home address are not part of that public record.'
     ]
   },
   {
