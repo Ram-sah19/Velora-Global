@@ -39,7 +39,7 @@ export default function CertificateVerifySection() {
       <h2 id="ip-verify-title" className="svc-section-title">Verify a Velora Global certificate</h2>
       <p className="svc-section-lede">
         Enter the certificate ID printed on the certificate. We return the record held
-        against it: recipient, program, issue date and duration. Contact details and
+        against it: recipient, type, program, issue date, duration and issuing office. Contact details and
         grades are not part of the verification record.
       </p>
 

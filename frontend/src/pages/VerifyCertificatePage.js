@@ -138,9 +138,11 @@ export default function VerifyCertificatePage({ certificateId }) {
             <div style={GRID}>
               <Field label="Certificate ID" value={certificate.certificateId} mono />
               <Field label="Recipient" value={certificate.name} />
+              <Field label="Certificate type" value={certificate.type || 'Internship'} />
               <Field label="Program" value={certificate.program} />
               <Field label="Duration" value={certificate.duration} />
               <Field label="Issued" value={issuedOn(certificate.issuedDate)} />
+              {!!certificate.branch && <Field label="Issuing office" value={certificate.branch} />}
               <Field label="Organization" value={certificate.organization} />
             </div>
           </div>
@@ -183,8 +185,8 @@ export default function VerifyCertificatePage({ certificateId }) {
       </div>
 
       <p style={{ ...MESSAGE, textAlign: 'center', fontSize: '0.85rem' }}>
-        Only the recipient, program, duration and issue date are published for a certificate.
-        Contact details and grades are not part of the verification record.
+        Only the certificate ID, recipient, type, program, duration, issue date and issuing office are
+        published for a certificate. Contact details and grades are not part of the verification record.
       </p>
     </div>
   );

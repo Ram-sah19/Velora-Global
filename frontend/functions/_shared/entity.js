@@ -89,7 +89,7 @@ export const FAQS = {
     {
       question: "Are Velora Global internship certificates verifiable?",
       answer:
-        "Yes. Every certificate we issue carries a unique verification ID such as VG-2026-88491. Anyone, including an employer or a university, can check it on our public verification page at https://velora-global.online/verify/{certificateId} — the QR code printed on the certificate opens that page — which shows the recipient, program, issue date and duration on record."
+        "Yes. Every certificate we issue carries a unique verification ID such as VG-2026-88491. Anyone, including an employer or a university, can check it on our public verification page at https://velora-global.online/verify/{certificateId} — the QR code printed on the certificate opens that page — which shows the recipient, type, program, issue date, duration and issuing office on record."
     },
     {
       question: "Who evaluates student project submissions?",
@@ -173,7 +173,7 @@ export const FAQS = {
     {
       question: "Is the completion certificate real?",
       answer:
-        "Yes. Each certificate carries a unique verification ID and opens a public verification page at https://velora-global.online/verify/{certificateId} showing the recipient, program, issue date and duration on record."
+        "Yes. Each certificate carries a unique verification ID and opens a public verification page at https://velora-global.online/verify/{certificateId} showing the recipient, type, program, issue date, duration and issuing office on record."
     }
   ],
   training: [
@@ -498,7 +498,7 @@ function serviceNode(seo) {
       "Custom web applications, cross-platform mobile applications, AI chatbot systems, SEO and ongoing website maintenance, delivered through a four-step engagement: discovery meeting, scope blueprint, agile sprints with live demos, then launch with source code transfer and 30 days of post-launch support.",
     "provider": { "@id": ORG_ID },
     "url": canonical,
-    "areaServed": "Remote and in-person from Kathmandu, Nepal",
+    "areaServed": "Remote and in-person from Kathmandu, Nepal and our Bengaluru branch, India",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Software Development Services",

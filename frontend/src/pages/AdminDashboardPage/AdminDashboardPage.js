@@ -4,7 +4,9 @@ import { showToast } from '../../components/NotificationToast';
 
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{3,31}$/;
 
-const DESIGNATIONS = ['Business Development Intern', 'Business Executive', 'Business Associate'];
+const DESIGNATIONS = ['Business Development Intern', 'Business Executive', 'Business Associate', 'Digital Marketing Intern'];
+const CERTIFICATE_TYPES = ['Internship', 'Training'];
+const BRANCHES = ['Kathmandu Head Office', 'Bengaluru Branch'];
 
 const LABEL = { display: 'block', fontSize: '0.85rem', color: '#475569', marginBottom: '0.35rem', fontWeight: 700 };
 const INPUT = { width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.95rem', color: '#0b0f19', background: '#ffffff', boxSizing: 'border-box' };
@@ -34,6 +36,8 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
     certificateId: '',
     studentName: '',
     designation: DESIGNATIONS[0],
+    certificateType: CERTIFICATE_TYPES[0],
+    branch: BRANCHES[0],
     programTitle: '',
     duration: '',
     issueDate: new Date().toISOString().slice(0, 10)
@@ -64,7 +68,9 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
       const res = await api.createCertificate({
         certificateId,
         studentName: form.studentName.trim(),
-        designation: form.designation,
+        designation: form.designation.trim(),
+        certificateType: form.certificateType,
+        branch: form.branch,
         programTitle: form.programTitle.trim(),
         duration: form.duration.trim(),
         issueDate: form.issueDate
@@ -201,15 +207,37 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
 
                   <div>
                     <label htmlFor="cert-designation" style={LABEL}>Designation *</label>
-                    <select id="cert-designation" required value={form.designation} onChange={set('designation')} style={INPUT}>
+                    <input id="cert-designation" type="text" required autoComplete="off" spellCheck="false"
+                      list="cert-designation-options" value={form.designation} onChange={set('designation')}
+                      placeholder="Any position, e.g. Content Writer" style={INPUT} />
+                    <datalist id="cert-designation-options">
                       {DESIGNATIONS.map((option) => (
-                        <option key={option} value={option}>{option}</option>
+                        <option key={option} value={option} />
                       ))}
-                    </select>
+                    </datalist>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div>
+                      <label htmlFor="cert-type" style={LABEL}>Certificate type *</label>
+                      <select id="cert-type" required value={form.certificateType} onChange={set('certificateType')} style={INPUT}>
+                        {CERTIFICATE_TYPES.map((option) => (
+                          <option key={option} value={option}>{option}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="cert-branch" style={LABEL}>Issuing office *</label>
+                      <select id="cert-branch" required value={form.branch} onChange={set('branch')} style={INPUT}>
+                        {BRANCHES.map((option) => (
+                          <option key={option} value={option}>{option}</option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div>
-                    <label htmlFor="cert-program" style={LABEL}>Internship name *</label>
+                    <label htmlFor="cert-program" style={LABEL}>Programme name *</label>
                     <input id="cert-program" type="text" required value={form.programTitle} onChange={set('programTitle')} placeholder="Full Stack Development with AI Internship" style={INPUT} />
                   </div>
 
@@ -268,7 +296,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
                         <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b', fontSize: '0.8rem' }}>
                           <th style={{ padding: '0.7rem 0.6rem' }}>Certificate number</th>
                           <th style={{ padding: '0.7rem 0.6rem' }}>Recipient</th>
-                          <th style={{ padding: '0.7rem 0.6rem' }}>Internship</th>
+                          <th style={{ padding: '0.7rem 0.6rem' }}>Programme</th>
                           <th style={{ padding: '0.7rem 0.6rem' }}>Duration</th>
                           <th style={{ padding: '0.7rem 0.6rem' }}>Issued</th>
                           <th style={{ padding: '0.7rem 0.6rem', textAlign: 'right' }}>Document</th>

@@ -4,6 +4,9 @@ const Certificate = require('../models/Certificate');
 // already printed on the paper certificate.
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{3,31}$/;
 
+const CERTIFICATE_TYPES = ['Internship', 'Training'];
+const BRANCHES = ['Kathmandu Head Office', 'Bengaluru Branch'];
+
 exports.getCertificates = async (req, res) => {
   try {
     const { studentId } = req.query;
@@ -38,6 +41,8 @@ exports.verifyCertificate = async (req, res) => {
       certificate: {
         certificateId: cert.certificateId,
         name: cert.studentName,
+        type: cert.certificateType || 'Internship',
+        branch: cert.branch || '',
         program: cert.programTitle,
         duration: cert.duration,
         issuedDate: cert.issueDate,
@@ -52,12 +57,18 @@ exports.verifyCertificate = async (req, res) => {
 
 exports.createCertificate = async (req, res) => {
   try {
-    const { certificateId, studentName, designation, programTitle, duration, issueDate } = req.body;
+    const { certificateId, studentName, designation, certificateType, branch, programTitle, duration, issueDate } = req.body;
 
-    const missing = ['certificateId', 'studentName', 'designation', 'programTitle', 'duration', 'issueDate']
+    const missing = ['certificateId', 'studentName', 'designation', 'certificateType', 'branch', 'programTitle', 'duration', 'issueDate']
       .filter(key => !String(req.body[key] || '').trim());
     if (missing.length) {
       return res.status(400).json({ error: `Missing required field(s): ${missing.join(', ')}` });
+    }
+    if (!CERTIFICATE_TYPES.includes(certificateType.trim())) {
+      return res.status(400).json({ error: 'Certificate type must be one of: ' + CERTIFICATE_TYPES.join(', ') + '.' });
+    }
+    if (!BRANCHES.includes(branch.trim())) {
+      return res.status(400).json({ error: 'Issuing office must be one of: ' + BRANCHES.join(', ') + '.' });
     }
     if (!ID_PATTERN.test(certificateId)) {
       return res.status(400).json({ error: 'Certificate number must use letters, numbers and dashes (4-32 characters).' });
@@ -75,6 +86,8 @@ exports.createCertificate = async (req, res) => {
       certificateId,
       studentName,
       designation: designation.trim(),
+      certificateType: certificateType.trim(),
+      branch: branch.trim(),
       programTitle,
       duration,
       issueDate,

@@ -70,6 +70,8 @@
                       "properties": {
                         "certificateId": { "type": "string" },
                         "name": { "type": "string" },
+                        "type": { "type": "string", "enum": ["Internship", "Training"] },
+                        "branch": { "type": "string", "example": "Bengaluru Branch" },
                         "program": { "type": "string" },
                         "duration": { "type": "string" },
                         "issuedDate": { "type": "string" },
