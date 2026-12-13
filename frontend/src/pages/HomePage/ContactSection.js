@@ -108,7 +108,7 @@ export default function ContactSection() {
 
             <div className="hp-contact__rows">
               <InfoRow
-                label="Headquarters & Office"
+                label="Head Office & Engineering Office"
                 icon={
                   <svg {...ICON_PROPS}>
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -118,8 +118,8 @@ export default function ContactSection() {
               >
                 <p className="hp-contact__primary">Velora Global Technologies</p>
                 <p className="hp-contact__text">
-                  Balkumari, Ring Road, Kathmandu Valley<br />
-                  Bagmati Province, Nepal (Postal Code: 44600)
+                  Bengaluru, Karnataka, India — head office<br />
+                  Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal (Postal Code: 44600)
                 </p>
                 <a
                   className="hp-contact__link"
@@ -178,7 +178,7 @@ export default function ContactSection() {
                   </svg>
                 }
               >
-                <p className="hp-contact__primary">We reply from Kathmandu, Nepal (UTC+5:45).</p>
+                <p className="hp-contact__primary">We reply from Bengaluru (UTC+5:30) and Kathmandu (UTC+5:45).</p>
                 <p className="hp-contact__text">
                   Applications and inquiries are read by the founding team, so replies can take a few days.
                 </p>

@@ -24,7 +24,7 @@ export const ORG = {
   logo: `${SITE}/logo.png`,
   image: `${SITE}/og-image.png`,
   description:
-    "Technology company in Kathmandu, Nepal building software solutions for businesses and running project-based internships and practical tech training for students and working professionals.",
+    "Technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal, building software solutions for businesses and running project-based internships and practical tech training for students and working professionals.",
   email: "info@velora-global.online",
   telephone: "+977-9826031419",
   founded: "2026",
@@ -84,7 +84,7 @@ export const FAQS = {
     {
       question: "What does Velora Global do?",
       answer:
-        "Velora Global is a technology company based in Kathmandu, Nepal. It builds custom web applications, cross-platform iOS and Android mobile apps and AI chatbot systems for business clients, and runs project-driven internships and guided training programs for students and working professionals."
+        "Velora Global is a technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal. It builds custom web applications, cross-platform iOS and Android mobile apps and AI chatbot systems for business clients, and runs project-driven internships and guided training programs for students and working professionals."
     },
     {
       question: "Are Velora Global internship certificates verifiable?",
@@ -131,7 +131,7 @@ export const FAQS = {
     {
       question: "Can we meet the team in person?",
       answer:
-        "Yes. Discovery meetings are held at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Abhishek Sah and the delivery team."
+        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Abhishek Sah and the delivery team."
     },
     {
       question: "Do we need to choose the technology or platforms?",
@@ -197,7 +197,7 @@ export const FAQS = {
     {
       question: "What kind of organization is Velora Global?",
       answer:
-        "Velora Global is a Kathmandu-based technology company with two sides: a software team that builds web, mobile and AI systems for business clients, and a training arm that runs project-driven internships and guided programs for students and working professionals."
+        "Velora Global is a technology company with its head office in Bengaluru, India and an engineering office in Kathmandu, Nepal. It has two sides: a software team that builds web, mobile and AI systems for business clients, and a training arm that runs project-driven internships and guided programs for students and working professionals."
     },
     {
       question: "Who runs Velora Global?",
@@ -207,7 +207,7 @@ export const FAQS = {
     {
       question: "How do I contact Velora Global?",
       answer:
-        "Email info@velora-global.online for general enquiries, call or message the number published in the site footer, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Kathmandu."
+        "Email info@velora-global.online for general enquiries, call or message the number published in the site footer, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Bengaluru or Kathmandu."
     }
   ]
 };
@@ -498,7 +498,7 @@ function serviceNode(seo) {
       "Custom web applications, cross-platform mobile applications, AI chatbot systems, SEO and ongoing website maintenance, delivered through a four-step engagement: discovery meeting, scope blueprint, agile sprints with live demos, then launch with source code transfer and 30 days of post-launch support.",
     "provider": { "@id": ORG_ID },
     "url": canonical,
-    "areaServed": "Remote and in-person from Kathmandu, Nepal and our Bengaluru branch, India",
+    "areaServed": "Remote and in-person from our head office in Bengaluru, India and our engineering office in Kathmandu, Nepal",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Software Development Services",

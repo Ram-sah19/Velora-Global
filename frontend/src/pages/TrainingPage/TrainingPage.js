@@ -5,9 +5,11 @@ import { SkeletonCard } from '../../components/UIStates';
 import { AnswerSection, CtaBand, PageFaq, SectionHead } from '../../components';
 import { TRAINING_APPLICATION_FORM_URL } from '../../constants';
 import { TRAINING_PROGRAMS as defaultTrainingPrograms } from '../../content/programs';
-import { ANSWER_BLOCKS, FAQS } from '../../content/siteFacts';
+import { ANSWER_BLOCKS, FAQS, ORG_FACTS } from '../../content/siteFacts';
 
 const GOOGLE_FORM_URL = TRAINING_APPLICATION_FORM_URL;
+
+const COLLAB_MAILTO = `mailto:${ORG_FACTS.email}?subject=${encodeURIComponent('College collaboration for training programs')}`;
 
 const PROGRAM_FACTS = [
   { label: 'Format', value: 'Instructor-led, remote' },
@@ -113,14 +115,30 @@ export default function TrainingPage({ activeRole, onApplySuccess, currentUser }
   return (
     <section className="training-page">
       <div className="container">
-
         <SectionHead
           level={1}
           eyebrow="Guided Skill Training"
           title="Practical Tech Training in Nepal"
           lede="Learn frontend, backend, full stack, AI and other in-demand skills through instructor-led sessions, step-by-step projects and full codebase walkthroughs. Built for students and working professionals."
         />
+      </div>
 
+      {/* Full-bleed band: outside the container so the colour covers the viewport. */}
+      <section className="tp-collab" aria-labelledby="tp-collab-title">
+        <div className="container tp-collab__inner">
+          <div>
+            <p className="svc-eyebrow">College Collaboration</p>
+            <h2 id="tp-collab-title" className="tp-collab__title">Delivered in collaboration with colleges</h2>
+            <p className="tp-collab__text">
+              Training batches are coordinated with colleges and universities, so the track, schedule and
+              project work line up with the academic calendar. Ask us to set up a batch for your department.
+            </p>
+          </div>
+          <a className="svc-btn svc-btn--primary" href={COLLAB_MAILTO}>Discuss a campus batch</a>
+        </div>
+      </section>
+
+      <div className="container">
         <dl className="ip-facts">
           {PROGRAM_FACTS.map((fact) => (
             <div key={fact.label}>

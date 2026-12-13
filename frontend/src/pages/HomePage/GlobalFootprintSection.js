@@ -36,9 +36,26 @@ const PRINCIPLES = [
 ];
 
 export default function GlobalFootprintSection({ onServicesClick }) {
-  const [activeHubId, setActiveHubId] = useState('nepal');
+  const [activeHubId, setActiveHubId] = useState('india');
 
   const hubs = [
+    {
+      id: 'india',
+      code: 'IN',
+      country: 'India',
+      city: 'Bengaluru & Delhi NCR',
+      role: 'Client Delivery & Engagements',
+      timezone: 'IST (UTC +5:30)',
+      status: 'Head Office',
+      statLabel: 'How We Coordinate',
+      statValue: 'Same-day reviews in overlapping hours',
+      overview: 'Our head office is in Bengaluru, working with Indian clients in their own time zone, so work there usually turns around the same day. Discovery calls, sprint demos and reviews land inside overlapping business hours; engagements in Delhi NCR are coordinated remotely. Our engineering office in Balkumari, Kathmandu runs delivery, and internship and training certificates are issued from either office.',
+      highlights: [
+        'Cross-platform iOS and Android applications for customer-facing services',
+        'Search visibility work that opens with a written audit and closes with a report',
+        'Content and feature updates once your system is live'
+      ]
+    },
     {
       id: 'nepal',
       code: 'NP',
@@ -46,10 +63,10 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       city: 'Kathmandu',
       role: 'Client Delivery & Architecture Hub',
       timezone: 'NPT (UTC +5:45)',
-      status: 'Primary Operations',
+      status: 'Engineering Office',
       statLabel: 'How Work Is Led',
       statValue: 'Founder-reviewed scope, builds and handovers',
-      overview: 'Velora Global is run from Kathmandu. Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO) lead discovery, architecture and project reviews from here, in person at our Balkumari office or over Google Meet / Zoom.',
+      overview: 'Velora Global runs delivery from Kathmandu. Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO) lead discovery, architecture and project reviews from here, in person at our Balkumari office or over Google Meet / Zoom.',
       highlights: [
         'Discovery meetings in Kathmandu or on video, whichever suits your team',
         'A written scope blueprint: architecture, wireframe roadmap, budget milestones and delivery schedule',
@@ -66,28 +83,11 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
       statValue: 'Written handovers so reviews continue the same day',
-      overview: 'US-based clients work with us asynchronously. Handovers are written up so a review that ends in Kathmandu continues the same day in US hours, and calls are scheduled in your early morning or evening.',
+      overview: 'US-based clients work with us asynchronously. Handovers are written up so a review that ends in India continues the same day in US hours, and calls are scheduled in your early morning or evening.',
       highlights: [
         'Customer portals, booking platforms and internal business management systems',
         'Digital assistants that answer customer questions from your own documents',
         'Live demos on staging builds while both teams are online'
-      ]
-    },
-    {
-      id: 'india',
-      code: 'IN',
-      country: 'India',
-      city: 'Bengaluru & Delhi NCR',
-      role: 'Bengaluru Branch',
-      timezone: 'IST (UTC +5:30)',
-      status: 'Branch Office',
-      statLabel: 'How We Coordinate',
-      statValue: 'Same-day reviews in overlapping hours',
-      overview: 'Our branch in Bengaluru works with Indian clients in their own time zone, so work there usually turns around the same day. Discovery calls, sprint demos and reviews land inside overlapping business hours; engagements in Delhi NCR are coordinated remotely. Internship and training certificates are issued from Kathmandu or from this branch.',
-      highlights: [
-        'Cross-platform iOS and Android applications for customer-facing services',
-        'Search visibility work that opens with a written audit and closes with a report',
-        'Content and feature updates once your system is live'
       ]
     },
     {
@@ -99,7 +99,7 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       timezone: 'AEST (UTC +10:00)',
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
-      statValue: 'Four to four-and-a-half hours ahead of Kathmandu',
+      statValue: 'Four and a half hours ahead of Bengaluru',
       overview: 'AEST sits ahead of us, so Australian work tends to land at the start of our day. Reviews come back the same calendar day for anything sent before our evening.',
       highlights: [
         'Page speed, content and technical structure work from the written SEO audit',
@@ -116,7 +116,7 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       timezone: 'BST (UTC +6:00)',
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
-      statValue: 'One-and-a-quarter hours ahead of Kathmandu',
+      statValue: 'Half an hour ahead of Bengaluru',
       overview: 'Dhaka overlaps almost fully with our working day, which makes live calls easy to schedule. Scope documents, sprint demos and support follow the same process as everywhere else we work.',
       highlights: [
         'Internal business tools and dashboards built around your processes',
@@ -133,7 +133,7 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       timezone: 'WAT (UTC +1:00)',
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
-      statValue: 'Four-and-a-half hours behind Kathmandu',
+      statValue: 'Four and a half hours behind Bengaluru',
       overview: 'West Africa is behind us, so work from there is typically reviewed during our evening and answered before your next morning. Client engagements are open to businesses in any country.',
       highlights: [
         'Booking platforms and customer-facing web systems',
@@ -151,8 +151,8 @@ export default function GlobalFootprintSection({ onServicesClick }) {
         <SectionHead
           variant="band"
           eyebrow="Delivery, Support and Communication"
-          title="Based in Kathmandu, Working to Your Business Hours"
-          lede="Velora Global builds and maintains custom web platforms, mobile applications and AI assistants for business clients, from Kathmandu, Nepal. We have no other offices — what changes by region is how your working hours overlap with ours, and what that means for meetings, demos and support."
+          title="Based in Bengaluru, Working to Your Business Hours"
+          lede="Velora Global builds and maintains custom web platforms, mobile applications and AI assistants for business clients, from our head office in Bengaluru, India, with an engineering office in Kathmandu, Nepal. Outside those two offices we work remotely — what changes by region is how your working hours overlap with ours, and what that means for meetings, demos and support."
         />
 
         <div className="hp-facts">
@@ -169,8 +169,8 @@ export default function GlobalFootprintSection({ onServicesClick }) {
             <span className="hp-fact__label">Post-launch support</span>
           </div>
           <div className="hp-fact">
-            <span className="hp-fact__value">UTC+5:45</span>
-            <span className="hp-fact__label">Home base in Kathmandu</span>
+            <span className="hp-fact__value">UTC+5:30</span>
+            <span className="hp-fact__label">Head office in Bengaluru</span>
           </div>
         </div>
 
@@ -192,7 +192,7 @@ export default function GlobalFootprintSection({ onServicesClick }) {
                     <span className="hp-region__city">{hub.city}</span>
                   </span>
                 </span>
-                {hub.id === 'nepal' && <span className="hp-tag">Head office</span>}
+                {hub.id === 'india' && <span className="hp-tag">Head office</span>}
               </button>
             ))}
           </div>

@@ -33,6 +33,7 @@ const CareersPage = lazy(() => import('./pages/CareersPage'));
 const TeamPage = lazy(() => import('./pages/TeamPage'));
 const InternshipsPage = lazy(() => import('./pages/InternshipsPage'));
 const TrainingPage = lazy(() => import('./pages/TrainingPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const ClientWorkspacePage = lazy(() => import('./pages/ClientWorkspacePage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
@@ -305,6 +306,7 @@ export default function App() {
                   onTrainingClick={() => handleTabChange('training')}
                   onServicesClick={() => handleTabChange('services')}
                   onConsultationClick={handleOneToOneCounseling}
+                  onProjectsClick={() => handleTabChange('projects')}
                 />
               )}
 
@@ -349,6 +351,8 @@ export default function App() {
                   onApplySuccess={() => {}}
                 />
               )}
+
+              {activeTab === 'projects' && <ProjectsPage />}
 
               {activeTab === 'verify' && (
                 <VerifyCertificatePage certificateId={verifyId} />

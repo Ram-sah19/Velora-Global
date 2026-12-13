@@ -22,7 +22,7 @@ const VERIFY_PATH = /^\/verify\/([A-Za-z0-9][A-Za-z0-9-]{3,31})$/;
 const HOMEPAGE = {
   title: "Software Solutions, Internships & Training in Nepal | Velora Global",
   description:
-    "Custom software solutions for businesses in Nepal, plus real-project internships and practical tech training for students. Built in Kathmandu and delivered remotely.",
+    "Custom software solutions for businesses in Nepal, plus real-project internships and practical tech training for students. Built from Bengaluru and Kathmandu, delivered remotely.",
   canonical: SITE + "/",
   graph: "home",
   faq: "home"
@@ -77,6 +77,14 @@ const CAREERS = {
   description:
     "Apply for current Velora Global openings: Sales Intern, Business Development Intern and Code Instructor.",
   canonical: SITE + "/careers",
+  graph: "webpage"
+};
+
+const PROJECTS = {
+  title: "Websites & Software Projects in Nepal | Velora Global",
+  description:
+    "Client websites we delivered for a national park tour, a clinic and a school, plus concept builds for enterprise, education, dining and retail.",
+  canonical: SITE + "/projects",
   graph: "webpage"
 };
 
@@ -136,6 +144,7 @@ export const ROUTE_SEO = {
   "/internships": INTERNSHIPS,
   "/student": INTERNSHIPS,
   "/training": TRAINING,
+  "/projects": PROJECTS,
   "/team": TEAM,
   "/about": ABOUT,
   "/careers": CAREERS,
