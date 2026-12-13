@@ -12,7 +12,7 @@ import { INTERNSHIP_PROGRAMS, TRAINING_PROGRAMS } from '../../content/programs';
 const COMPANY_FACTS = [
   { label: 'Organization', value: ORG_FACTS.name },
   { label: 'Founded', value: ORG_FACTS.founded },
-  { label: 'Location', value: `${ORG_FACTS.city}, ${ORG_FACTS.country}` },
+  { label: 'Headquarters', value: ORG_FACTS.headquarters },
   { label: 'Website', value: ORG_FACTS.url.replace(/^https?:\/\//, ''), href: ORG_FACTS.url }
 ];
 
@@ -23,7 +23,8 @@ const CONTACT_FACTS = [
     value: ORG_FACTS.telephone,
     href: `tel:${ORG_FACTS.telephone.replace(/[^+\d]/g, '')}`
   },
-  { label: 'Office', value: `Balkumari, ${ORG_FACTS.city}, ${ORG_FACTS.country}` }
+  { label: 'Office', value: ORG_FACTS.office },
+  { label: 'Work model', value: ORG_FACTS.workModel }
 ];
 
 const WHATSAPP_URL = `https://wa.me/${ORG_FACTS.telephone.replace(/\D/g, '')}` +
@@ -46,7 +47,7 @@ export default function AboutPage({ onServicesClick, onExploreClick, onTrainingC
           level={1}
           eyebrow="The Company"
           title="About Velora Global"
-          lede={`${ORG_FACTS.name} is a technology company in Kathmandu, Nepal. One team builds software for business clients; the same team runs internships and training for students and working professionals.`}
+          lede={`${ORG_FACTS.name} is a technology company with its head office in Bengaluru, India and an engineering office in Kathmandu, Nepal. One team builds software for business clients; the same team runs internships and training for students and working professionals.`}
         />
 
         <dl className="ip-facts">
@@ -168,7 +169,7 @@ export default function AboutPage({ onServicesClick, onExploreClick, onTrainingC
         id="about-cta-title"
         eyebrow="Get in touch"
         title="Talk to us about a project or a program"
-        text="Email us for general enquiries, call the number listed here, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Kathmandu."
+        text="Email us for general enquiries, call the number listed here, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Bengaluru or Kathmandu."
         actions={
           <>
             <a className="svc-btn svc-btn--primary" href={`mailto:${ORG_FACTS.email}`}>

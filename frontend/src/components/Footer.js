@@ -96,6 +96,11 @@ export default function Footer({ setActiveTab }) {
                 </a>
               </li>
               <li>
+                <a href="/projects" onClick={(e) => { e.preventDefault(); setActiveTab('projects'); }} style={{ background: 'none', color: '#94a3b8', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'none', fontSize: 'inherit' }}>
+                  Websites &amp; Projects
+                </a>
+              </li>
+              <li>
                 <a 
                   href={COUNSELING_FORM_URL} 
                   target="_blank" 
@@ -132,7 +137,10 @@ export default function Footer({ setActiveTab }) {
           <div>
             <h4 style={{ color: '#ffffff', fontSize: '1.05rem', marginBottom: '1rem' }}>Contact</h4>
             <p style={{ fontSize: '0.84rem', marginBottom: '0.45rem', color: '#cbd5e1', lineHeight: '1.45' }}>
-              <strong>Based in:</strong> Balkumari, Kathmandu, Nepal
+              <strong>Headquarters:</strong> Bengaluru, India
+            </p>
+            <p style={{ fontSize: '0.84rem', marginBottom: '0.45rem', color: '#cbd5e1', lineHeight: '1.45' }}>
+              <strong>Work model:</strong> Hybrid
             </p>
             <p style={{ fontSize: '0.84rem', marginBottom: '0.45rem', color: '#94a3b8' }}>
               <strong>Phone:</strong> <a href="tel:+9779826031419" style={{ color: '#60a5fa' }}>+977 9826031419</a>

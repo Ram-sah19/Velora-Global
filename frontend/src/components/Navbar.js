@@ -527,6 +527,28 @@ export default function Navbar({
                     About Us
                   </a>
                   <a
+                    href={tabToPathMap.projects}
+                    className="dropdown-menu-item"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                      padding: '0.4rem 0',
+                      color: '#3f3f46',
+                      fontSize: '0.84rem'
+                    }}
+                    onClick={(event) => {
+                      if (isPlainLeftClick(event)) {
+                        event.preventDefault();
+                        setActiveTab('projects');
+                        setShowCompanyDropdown(false);
+                      }
+                    }}
+                  >
+                    <MenuArrow />
+                    Projects
+                  </a>
+                  <a
                     href={tabToPathMap.careers}
                     className="dropdown-menu-item"
                     style={{
@@ -681,6 +703,14 @@ export default function Navbar({
               onActivate={() => { setActiveTab('about'); closeMobileMenu(); }}
             >
               About Us
+            </DrawerLink>
+
+            <DrawerLink
+              href={tabToPathMap.projects}
+              isActive={activeTab === 'projects'}
+              onActivate={() => { setActiveTab('projects'); closeMobileMenu(); }}
+            >
+              Projects
             </DrawerLink>
 
             <DrawerLink

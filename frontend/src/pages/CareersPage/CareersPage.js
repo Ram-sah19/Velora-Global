@@ -31,7 +31,7 @@ export default function CareersPage() {
           level={1}
           eyebrow="Join Velora Global"
           title="Careers & Open Jobs at Velora Global"
-          lede="Join a Kathmandu-based technology company helping businesses ship better software and students build practical technical skills. We are currently hiring for business, sales and teaching roles."
+          lede="Join a technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal, helping businesses ship better software and students build practical technical skills. We are currently hiring for business, sales and teaching roles."
         />
 
         <div className="careers-intro">

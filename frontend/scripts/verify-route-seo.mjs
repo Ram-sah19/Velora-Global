@@ -182,7 +182,7 @@ function clientFaqQuestions(seo) {
   return ((CLIENT_FAQS[key] || []).map((faq) => faq.question));
 }
 
-const INDEXABLE = ['/', '/home', '/verify', '/services', '/contact', '/internships', '/student', '/training', '/team', '/about', '/privacy-policy', '/terms'];
+const INDEXABLE = ['/', '/home', '/verify', '/services', '/contact', '/internships', '/student', '/training', '/projects', '/team', '/about', '/privacy-policy', '/terms'];
 const PROTECTED = ['/client', '/admin', '/workspace'];
 
 console.log('\nIndexable routes');

@@ -35,7 +35,7 @@ const SECTION = {
   home: () =>
     [
       "## What Velora Global does",
-      "Velora Global is a technology company based in Kathmandu, Nepal. It has two sides:",
+      "Velora Global is a technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal. It has two sides:",
       "",
       "1. **Enterprise software** — custom web applications, cross-platform iOS and Android apps, and AI chatbot systems for business clients.",
       "2. **Talent programs** — project-driven internships and guided training for students and working professionals, both run remotely.",
@@ -164,7 +164,8 @@ const SECTION = {
       "## Contact",
       `- Email: ${ORG.email}`,
       `- Telephone / WhatsApp: ${ORG.telephone}`,
-      "- City of operation: Kathmandu, Nepal",
+      "- Head office: Bengaluru, India",
+      "- Engineering office: Balkumari, Kathmandu, Nepal",
       "",
       "## Elsewhere",
       ...ORG.sameAs.map((profile) => `- ${profile}`)
