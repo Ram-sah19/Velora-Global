@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { api } from './services/api';
 import { 
   COUNSELING_FORM_URL, 
@@ -142,10 +142,13 @@ export default function App() {
   }, [activeTab, verifyId]);
 
   // The verification route carries its ID in the path, so it cannot come from the static map.
-  const pathForTab = (tab) => (tab === 'verify' ? `/verify/${verifyId}` : tabToPathMap[tab] || '/');
+  const pathForTab = useCallback(
+    (tab) => (tab === 'verify' ? `/verify/${verifyId}` : tabToPathMap[tab] || '/'),
+    [verifyId]
+  );
 
   // Helper to sync browser URL bar with selected tab
-  const navigateTab = (tab, replace = false) => {
+  const navigateTab = useCallback((tab, replace = false) => {
     const targetPath = pathForTab(tab);
     if (window.location.pathname !== targetPath) {
       if (replace) {
@@ -154,7 +157,7 @@ export default function App() {
         window.history.pushState({ tab }, '', targetPath);
       }
     }
-  };
+  }, [pathForTab]);
 
   // Sync tab state when user navigates using browser back / forward buttons
   useEffect(() => {
@@ -198,7 +201,7 @@ export default function App() {
       setActiveTab('home');
       navigateTab('home', true);
     }
-  }, [activeTab, visiblePages]);
+  }, [activeTab, visiblePages, navigateTab]);
 
 
   // Scroll to top and ensure scrollbar is free on tab switch
