@@ -23,7 +23,7 @@ export default function StudentJourneySection({ onApplyClick }) {
     {
       step: "04",
       title: "Earn Verified Certificate",
-      description: "Receive an official Velora Global Certificate signed by Founder Abhishek Sah, carrying a unique verification ID."
+      description: "Receive an official Velora Global Certificate signed by Founder Rambilas Sah, carrying a unique verification ID."
     }
   ];
 

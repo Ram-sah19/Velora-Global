@@ -7,9 +7,9 @@ const LINKEDIN_URL = 'https://www.linkedin.com/company/veloraglo-bal/';
 
 const FOUNDERS = [
   {
-    name: 'Abhishek Sah',
+    name: 'Rambilas Sah',
     role: 'Founder & CEO • Full Stack & AI/ML Engineer',
-    image: '/media/abhishek_sah.jpg',
+    image: '/media/rambilas_sah.jpg',
     bio: 'Full Stack Developer and AI/ML Engineer from Nepal. Leading platform engineering, open-source innovation, enterprise solutions, and career mentorship for global engineering talent.',
     expertise: ['Full Stack Development', 'AI/ML Engineering', 'Enterprise Systems', 'System Architecture', 'Tech Leadership']
   },
@@ -148,13 +148,13 @@ export default function TeamPage({ onExploreClick, onConsultationClick }) {
         title="From a Village in Nepal to Engineering the Future of Tech"
         text={[
           <>
-            Born and raised in Nepal, <strong>Abhishek Sah</strong> embarked on his journey into
+            Born and raised in Nepal, <strong>Rambilas Sah</strong> embarked on his journey into
             technology with pure curiosity, relentless discipline, and a drive to solve real-world
             problems through code. Overcoming geographical and institutional constraints, he
             transformed himself into an accomplished <strong>Full Stack Developer and AI/ML Engineer</strong>.
           </>,
           <>
-            At Velora Global, Abhishek architects the systems we build, leads{' '}
+            At Velora Global, Rambilas architects the systems we build, leads{' '}
             <strong>Full Stack &amp; AI development</strong> on live deliverables, and reviews student
             project submissions.
           </>,
@@ -225,7 +225,7 @@ export default function TeamPage({ onExploreClick, onConsultationClick }) {
             )}
             {onConsultationClick && (
               <button type="button" className="svc-btn svc-btn--quiet" onClick={onConsultationClick}>
-                Book 1-on-1 with Abhishek Sah
+                Book 1-on-1 with Rambilas Sah
               </button>
             )}
           </div>

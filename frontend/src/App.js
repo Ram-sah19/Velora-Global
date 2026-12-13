@@ -58,6 +58,7 @@ export default function App() {
   const [verifyId, setVerifyId] = useState(getVerifyIdFromUrl);
   const mainRef = useRef(null);
   const [selectedServiceCategory, setSelectedServiceCategory] = useState('all');
+  const [visiblePages, setVisiblePages] = useState({});
   const [activeCertificate, setActiveCertificate] = useState(null);
   const [introReady, setIntroReady] = useState(!!sessionStorage.getItem('vg_intro_done'));
   // On the home landing the college notice takes the screen straight after the splash, so the
@@ -182,6 +183,23 @@ export default function App() {
     api.getHealth().catch(() => {});
   }, []);
 
+  useEffect(() => {
+    api.getNavigation()
+      .then(({ pages }) => {
+        if (Array.isArray(pages)) {
+          setVisiblePages(Object.fromEntries(pages.map(page => [page.id, page.enabled])));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (visiblePages[activeTab] === false) {
+      setActiveTab('home');
+      navigateTab('home', true);
+    }
+  }, [activeTab, visiblePages]);
+
 
   // Scroll to top and ensure scrollbar is free on tab switch
   const isFirstTabRender = useRef(true);
@@ -232,6 +250,11 @@ export default function App() {
   }, [currentUser, activeTab]);
 
   const handleTabChange = (tab, replace = false) => {
+    if (visiblePages[tab] === false && tab !== 'client' && tab !== 'admin' && tab !== 'verify') {
+      setActiveTab('home');
+      navigateTab('home', replace);
+      return;
+    }
     if (currentUser && currentUser.userType === 'client' && (tab === 'internships' || tab === 'training')) {
       setActiveTab('client');
       navigateTab('client', replace);

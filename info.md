@@ -1,7 +1,7 @@
 # Velora Global — Project Architecture & Mental Map (`info.md`)
 
 > **Velora Global** is an enterprise-grade MERN-stack platform providing tech internships, industry training, and client project deliverables.
-> **Headquarters**: Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal (44600) | **Contact**: +977 9826031419 | contact@velora-global.online
+> **Headquarters**: Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal (44600) | **Contact**: +977 9714642988 | contact@velora-global.online
 
 ---
 

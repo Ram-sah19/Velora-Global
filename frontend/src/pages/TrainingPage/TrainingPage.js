@@ -3,6 +3,7 @@ import { api } from '../../services/api';
 import TrainingDetailsModal from './TrainingDetailsModal';
 import { SkeletonCard } from '../../components/UIStates';
 import { AnswerSection, CtaBand, PageFaq, SectionHead } from '../../components';
+import CertificateVerifySection from '../../components/CertificateVerifySection';
 import { TRAINING_APPLICATION_FORM_URL } from '../../constants';
 import { TRAINING_PROGRAMS as defaultTrainingPrograms } from '../../content/programs';
 import { ANSWER_BLOCKS, FAQS, ORG_FACTS } from '../../content/siteFacts';
@@ -275,7 +276,7 @@ export default function TrainingPage({ activeRole, onApplySuccess, currentUser }
             </a>
             <a
               className="svc-btn svc-btn--whatsapp"
-              href="https://wa.me/9779826031419?text=Hello%20Velora%20Global%20Team%2C%20I%20would%20like%20to%20ask%20about%20a%20training%20program."
+              href="https://wa.me/9779714642988?text=Hello%20Velora%20Global%20Team%2C%20I%20would%20like%20to%20ask%20about%20a%20training%20program."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -286,11 +287,12 @@ export default function TrainingPage({ activeRole, onApplySuccess, currentUser }
         facts={[
           { label: 'Office Location', value: 'Balkumari, Ring Road, Kathmandu' },
           { label: 'How you apply', value: 'Training application form' },
-          { label: 'Helpline', value: '+977 9826031419' }
+          { label: 'Helpline', value: '+977 9714642988' }
         ]}
       />
 
       <div className="container">
+        <CertificateVerifySection />
         <PageFaq items={FAQS.training} />
 
         <AnswerSection

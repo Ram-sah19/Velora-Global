@@ -10,13 +10,13 @@
 **Velora Global** is a modern MERN stack platform designed to empower students and early-career developers with practical project experience, executive mentorship, and official verified certifications across 10 specialized technology and design domains.
 
 Founding Leadership:
-- **Ram Sah** — Founder & CEO
+- **Rambilas Sah** — Founder & CEO
 - **Krishna Sah** — Co-Founder & CTO
 - **Rohit Sah** — Co-Founder & COO
 - **Shivshankar Sah** — Contracts & Operations Director
 
 - **Corporate Headquarters**: Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal (44600)  
-- **Helpline & WhatsApp**: +977 9826031419
+- **Helpline & WhatsApp**: +977 9714642988
 - **Email Inquiries**: contact@velora-global.online | support@velora-global.online
 
 ---
@@ -150,4 +150,4 @@ The artifact contains the built frontend and backend source for that release.
 ## License & Ownership
 
 © 2026 **Velora Global**. All rights reserved.  
-Founded by **Ram Sah** (Founder & CEO) • Co-Founded by **Krishna Sah** (Co-Founder & CTO) & **Rohit Sah** (Co-Founder & COO).
+Founded by **Rambilas Sah** (Founder & CEO) • Co-Founded by **Krishna Sah** (Co-Founder & CTO) & **Rohit Sah** (Co-Founder & COO).

@@ -74,7 +74,7 @@ export function registerWebMCP() {
         return {
           organization: "Velora Global",
           members: [
-            { name: "Abhishek Sah", jobTitle: "Founder & CEO" },
+            { name: "Rambilas Sah", jobTitle: "Founder & CEO" },
             { name: "Krishna Sah", jobTitle: "Co-Founder & CTO" },
             { name: "Rohit Sah", jobTitle: "Co-Founder & COO" },
             { name: "Shivshankar Sah", jobTitle: "Contracts & Operations Director" }

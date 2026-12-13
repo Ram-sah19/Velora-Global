@@ -139,16 +139,16 @@ export default function ContactSection() {
                   </svg>
                 }
               >
-                <a className="hp-contact__primary" href="tel:+9779826031419">
-                  +977 9826031419
+                <a className="hp-contact__primary" href="tel:+9779714642988">
+                  +977 9714642988
                 </a>
                 <a
                   className="hp-contact__link"
-                  href="https://wa.me/9779826031419?text=Hi%20Velora%20Global%20Team%2C%20I%20have%20an%20inquiry."
+                  href="https://wa.me/9779714642988?text=Hi%20Velora%20Global%20Team%2C%20I%20have%20an%20inquiry."
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Chat via WhatsApp (+977 9826031419)
+                  Chat via WhatsApp (+977 9714642988)
                 </a>
               </InfoRow>
 

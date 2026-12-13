@@ -22,11 +22,11 @@ const initialData = {
   users: [
     {
       id: "user-admin-1",
-      name: "Ram Sah",
+      name: "Rambilas Sah",
       email: "ram@veloraglobal.com",
       role: "Founder & CEO",
       userType: "admin",
-      avatar: "/media/ram_sah.jpg",
+      avatar: "/media/rambilas_sah.jpg",
       bio: "Founder & CEO of Velora Global. Directing platform architecture and executive vision."
     },
     {
@@ -358,7 +358,7 @@ const initialData = {
       issueDate: "2026-08-05",
       duration: "8 Weeks",
       grade: "A+",
-      founderSignature: "Ram Sah",
+      founderSignature: "Rambilas Sah",
       founderTitle: "Founder & CEO",
       coFounders: ["Krishna Sah", "Rohit Sah"],
       verificationUrl: "https://veloraglobal.com/verify/VG-2026-88491"

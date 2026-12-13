@@ -16,6 +16,7 @@ const evaluationRoutes = require('./routes/evaluationRoutes');
 const certificateRoutes = require('./routes/certificateRoutes');
 const statsRoutes = require('./routes/statsRoutes');
 const inquiryRoutes = require('./routes/inquiryRoutes');
+const navigationRoutes = require('./routes/navigationRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -83,11 +84,11 @@ const SITE_MARKDOWN = `# Velora Global — Tech Training, Internships & Software
 ## Headquarters & Contact
 - **Location**: Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal (44600)
 - **Email**: info@velora-global.online
-- **Phone / WhatsApp**: +977 9826031419
+- **Phone / WhatsApp**: +977 9714642988
 - **Time zone**: Kathmandu, UTC+5:45
 
 ## Team
-- **Abhishek Sah** — Founder & CEO
+- **Rambilas Sah** — Founder & CEO
 - **Krishna Sah** — Co-Founder & CTO
 - **Rohit Sah** — Co-Founder & COO
 - **Shivshankar Sah** — Contracts & Operations Director
@@ -230,6 +231,7 @@ app.use('/api/evaluations', evaluationRoutes);
 app.use('/api/certificates', certificateRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/client-inquiries', inquiryRoutes);
+app.use('/api/navigation', navigationRoutes);
 
 // ─── 8.1 SERVE REACT FRONTEND PRODUCTION BUILD ──────────────────────────────
 const frontendBuildPath = path.join(__dirname, '../frontend/build');

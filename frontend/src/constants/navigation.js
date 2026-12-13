@@ -37,7 +37,7 @@ export const pathToTabMap = {
 };
 
 export const pageTitles = {
-  home: 'Software Solutions, Internships & Training in Nepal | Velora Global',
+  home: 'Velora Global | Software Solution, Intership & Training in Nepal',
   services: 'Software Solutions for Businesses in Nepal | Velora Global',
   about: 'Velora Global | Software Solutions, Internships & Training',
   careers: 'Careers & Open Jobs at Velora Global | Nepal',
@@ -56,7 +56,7 @@ export const pageDescriptions = {
   services: 'Custom software solutions for Nepalese businesses: web platforms, mobile apps, AI chatbots, SEO and digital marketing with clear NPR pricing.',
   about: 'Velora Global builds software for businesses and provides project-based internships and practical training for students in Nepal.',
   careers: 'Apply for current Velora Global openings: Sales Intern, Business Development Intern and Code Instructor.',
-  team: 'Meet the Velora Global leadership team: Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.',
+  team: 'Meet the Velora Global leadership team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.',
   internships: 'Student internships in Nepal where you build real project deliverables with 1-to-1 mentors, code reviews and a verified certificate. Remote durations from 2 weeks to 6 months.',
   training: 'Practical tech training in Nepal for students and working professionals: frontend, backend, full stack, AI, Python, Java, UI/UX, mobile and testing.',
   projects: 'Client websites we delivered for a national park tour, a clinic and a school, plus concept builds for enterprise, education, dining and retail.',

@@ -14,7 +14,7 @@ export const ORG_FACTS = {
   name: "Velora Global",
   url: "https://velora-global.online",
   email: "info@velora-global.online",
-  telephone: "+977-9826031419",
+  telephone: "+977-9714642988",
   founded: "2026",
   headquarters: "Bengaluru, India",
   office: "Balkumari, Kathmandu, Nepal",
@@ -24,7 +24,7 @@ export const ORG_FACTS = {
 };
 
 export const LEADERSHIP = [
-  { name: "Abhishek Sah", jobTitle: "Founder & CEO" },
+  { name: "Rambilas Sah", jobTitle: "Founder & CEO" },
   { name: "Krishna Sah", jobTitle: "Co-Founder & CTO" },
   { name: "Rohit Sah", jobTitle: "Co-Founder & COO" },
   { name: "Shivshankar Sah", jobTitle: "Contracts & Operations Director" },
@@ -208,7 +208,7 @@ export const FAQS = {
     {
       question: "Who evaluates student project submissions?",
       answer:
-        "Project deliverables and code repositories are reviewed by our founding team: Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
+        "Project deliverables and code repositories are reviewed by our founding team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
     },
     {
       question: "What is the difference between the Internship and Training programs?",
@@ -245,7 +245,7 @@ export const FAQS = {
     {
       question: "Can we meet the team in person?",
       answer:
-        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Abhishek Sah and the delivery team."
+        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Rambilas Sah and the delivery team."
     },
     {
       question: "Do we need to choose the technology or platforms?",
@@ -316,7 +316,7 @@ export const FAQS = {
     {
       question: "Who runs Velora Global?",
       answer:
-        "Abhishek Sah is the Founder and CEO. Krishna Sah is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
+        "Rambilas Sah is the Founder and CEO. Krishna Sah is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
     },
     {
       question: "How do I contact Velora Global?",

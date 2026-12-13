@@ -53,7 +53,7 @@ exports.submitTask = async (req, res) => {
     const { githubUrl, liveUrl, notes } = req.body;
 
     const task = await Task.findOneAndUpdate(
-      { id: req.params.id },
+      { id: req.params.id, studentId: req.user.id },
       {
         status: 'Submitted',
         submission: {

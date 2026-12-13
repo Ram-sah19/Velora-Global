@@ -111,7 +111,7 @@ export const PRIVACY_SECTIONS = [
   {
     heading: '13. Your Rights, and How to Reach Us',
     paragraphs: [
-      'You can ask to inspect, correct, or delete the personal information we hold about you at any time. Write to info@velora-global.online from the address you used to apply, or send a message to +977-9826031419, and we will action the request against our records. Where we cannot delete something, section 12 explains why, and we will tell you which limited retention applies. If you are not satisfied with how we handle a request, you may escalate it to the authority designated under the Privacy Act.'
+      'You can ask to inspect, correct, or delete the personal information we hold about you at any time. Write to info@velora-global.online from the address you used to apply, or send a message to +977-9714642988, and we will action the request against our records. Where we cannot delete something, section 12 explains why, and we will tell you which limited retention applies. If you are not satisfied with how we handle a request, you may escalate it to the authority designated under the Privacy Act.'
     ]
   }
 ];
@@ -206,7 +206,7 @@ export const TERMS_SECTIONS = [
   {
     heading: '13. Who You Are Contracting With',
     paragraphs: [
-      'Velora Global, headquartered in Bengaluru, India, and operating from Balkumari, Ring Road, Kathmandu, Nepal, is the party to every enrollment and engagement described in these terms. Write to info@velora-global.online or call +977-9826031419 to reach the leadership team. Our company registration number and permanent account number (PAN) are stated on every invoice we issue, so you can verify who you are paying before you release funds.'
+      'Velora Global, headquartered in Bengaluru, India, and operating from Balkumari, Ring Road, Kathmandu, Nepal, is the party to every enrollment and engagement described in these terms. Write to info@velora-global.online or call +977-9714642988 to reach the leadership team. Our company registration number and permanent account number (PAN) are stated on every invoice we issue, so you can verify who you are paying before you release funds.'
     ]
   },
   {

@@ -39,6 +39,10 @@ export const api = {
   // Health
   getHealth: () => request('/health'),
 
+  // Public navigation
+  getNavigation: () => request('/navigation'),
+  updateNavigation: (items, pages) => request('/navigation', { method: 'PUT', body: JSON.stringify({ items, pages }) }),
+
   // Authentication & Users
   getUsers: () => request('/users'),
   getFounders: () => request('/users/founders'),

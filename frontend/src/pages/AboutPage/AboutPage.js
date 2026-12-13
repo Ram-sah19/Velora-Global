@@ -32,7 +32,7 @@ const WHATSAPP_URL = `https://wa.me/${ORG_FACTS.telephone.replace(/\D/g, '')}` +
 
 /** The four directors, with the same photo per person /team already publishes. */
 const LEADERSHIP_PHOTOS = {
-  'Abhishek Sah': '/media/abhishek_sah.jpg',
+  'Rambilas Sah': '/media/rambilas_sah.jpg',
   'Krishna Sah': '/media/rambilas_sah.png',
   'Rohit Sah': '/media/rohit_sah.jpg',
   'Shivshankar Sah': '/media/shivshankar_sah.jpg'
