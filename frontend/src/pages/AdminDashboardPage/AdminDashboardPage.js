@@ -7,6 +7,25 @@ const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]{3,31}$/;
 const DESIGNATIONS = ['Business Development Intern', 'Business Executive', 'Business Associate', 'Digital Marketing Intern'];
 const CERTIFICATE_TYPES = ['Internship', 'Training'];
 const BRANCHES = ['Kathmandu Head Office', 'Bengaluru Branch'];
+const DEFAULT_NAV_ITEMS = [
+  { id: 'home', label: 'Home', enabled: true, order: 1 },
+  { id: 'services', label: 'Services', enabled: true, order: 2 },
+  { id: 'company', label: 'Company', enabled: true, order: 3 },
+  { id: 'internships', label: 'Explore Internships', enabled: true, order: 4 },
+  { id: 'training', label: 'Training Programs', enabled: true, order: 5 }
+];
+const DEFAULT_PAGES = [
+  { id: 'home', label: 'Home', enabled: true },
+  { id: 'services', label: 'Services', enabled: true },
+  { id: 'about', label: 'About', enabled: true },
+  { id: 'careers', label: 'Careers', enabled: true },
+  { id: 'team', label: 'Team', enabled: true },
+  { id: 'internships', label: 'Internships', enabled: true },
+  { id: 'training', label: 'Training', enabled: true },
+  { id: 'projects', label: 'Projects', enabled: true },
+  { id: 'privacy', label: 'Privacy Policy', enabled: true },
+  { id: 'terms', label: 'Terms & Conditions', enabled: true }
+];
 
 const LABEL = { display: 'block', fontSize: '0.85rem', color: '#475569', marginBottom: '0.35rem', fontWeight: 700 };
 const INPUT = { width: '100%', padding: '0.65rem 0.85rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.95rem', color: '#0b0f19', background: '#ffffff', boxSizing: 'border-box' };
@@ -44,6 +63,9 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
   });
   const [issued, setIssued] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [navItems, setNavItems] = useState(DEFAULT_NAV_ITEMS);
+  const [pageVisibility, setPageVisibility] = useState(DEFAULT_PAGES);
+  const [navSaving, setNavSaving] = useState(false);
 
   const loadRecords = async () => {
     const certs = await api.getCertificates().catch(() => []);
@@ -52,6 +74,19 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
 
   useEffect(() => {
     loadRecords();
+    api.getNavigation()
+      .then(({ items, pages }) => {
+        if (Array.isArray(items) && items.length) {
+          setNavItems([...items].sort((a, b) => a.order - b.order));
+        }
+        if (Array.isArray(pages) && pages.length) {
+          setPageVisibility(DEFAULT_PAGES.map(defaultPage => ({
+            ...defaultPage,
+            enabled: pages.find(page => page.id === defaultPage.id)?.enabled !== false
+          })));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const set = (key) => (event) => setForm(prev => ({ ...prev, [key]: event.target.value }));
@@ -83,6 +118,30 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
       showToast(err.message || 'Could not issue the certificate.', 'error');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const moveNavigationItem = (index, direction) => {
+    const target = index + direction;
+    if (target < 0 || target >= navItems.length) return;
+    setNavItems((items) => {
+      const next = [...items];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next.map((item, orderIndex) => ({ ...item, order: orderIndex + 1 }));
+    });
+  };
+
+  const saveNavigation = async () => {
+    setNavSaving(true);
+    try {
+      const res = await api.updateNavigation(navItems, pageVisibility);
+      setNavItems(res.items);
+      if (Array.isArray(res.pages)) setPageVisibility(res.pages);
+      showToast('Public navigation updated.', 'success');
+    } catch (err) {
+      showToast(err.message || 'Could not update navigation.', 'error');
+    } finally {
+      setNavSaving(false);
     }
   };
 
@@ -161,6 +220,9 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
                 }}>
                   {certificates.length}
                 </span>
+              </button>
+              <button onClick={() => setSection('navigation')} style={navStyle(section === 'navigation')}>
+                <span>Public Navigation</span>
               </button>
             </nav>
             <button onClick={onLogout} className="btn-secondary" style={{ marginTop: '1.25rem', width: '100%', padding: '0.6rem', fontSize: '0.82rem' }}>
@@ -268,6 +330,50 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
                     </p>
                   </div>
                 )}
+              </div>
+            )}
+
+            {section === 'navigation' && (
+              <div className="corporate-card" style={{ padding: '2rem', background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+                <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: '#0b0f19', margin: '0 0 0.35rem' }}>
+                  Public navigation
+                </h1>
+                <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '0 0 1.5rem' }}>
+                  Choose which pages appear in the website header and change their order.
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', maxWidth: '560px' }}>
+                  {navItems.map((item, index) => (
+                    <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', border: '1px solid #e2e8f0', borderRadius: '10px', background: '#f8fafc' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flex: 1, color: '#0b0f19', fontWeight: 700 }}>
+                        <input
+                          type="checkbox"
+                          checked={item.enabled}
+                          onChange={(event) => setNavItems((items) => items.map((navItem) => navItem.id === item.id ? { ...navItem, enabled: event.target.checked } : navItem))}
+                        />
+                        {item.label}
+                      </label>
+                      <button type="button" className="btn-secondary" disabled={index === 0} onClick={() => moveNavigationItem(index, -1)} style={{ padding: '0.35rem 0.65rem' }} aria-label={`Move ${item.label} up`}>↑</button>
+                      <button type="button" className="btn-secondary" disabled={index === navItems.length - 1} onClick={() => moveNavigationItem(index, 1)} style={{ padding: '0.35rem 0.65rem' }} aria-label={`Move ${item.label} down`}>↓</button>
+                    </div>
+                  ))}
+                  <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1rem', color: '#0b0f19', margin: '1.25rem 0 0.25rem' }}>
+                    Public page visibility
+                  </h2>
+                  {pageVisibility.map((page) => (
+                    <label key={page.id} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.65rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '10px', color: '#0b0f19', fontWeight: 700 }}>
+                      <input
+                        type="checkbox"
+                        checked={page.enabled}
+                        onChange={(event) => setPageVisibility((pages) => pages.map((item) => item.id === page.id ? { ...item, enabled: event.target.checked } : item))}
+                      />
+                      {page.label}
+                    </label>
+                  ))}
+                  <button type="button" className="btn-premium" onClick={saveNavigation} disabled={navSaving} style={{ marginTop: '0.5rem', padding: '0.8rem' }}>
+                    {navSaving ? 'Saving...' : 'Save navigation'}
+                  </button>
+                </div>
               </div>
             )}
 

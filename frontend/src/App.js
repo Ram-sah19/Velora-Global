@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { api } from './services/api';
 import { 
   COUNSELING_FORM_URL, 
@@ -58,6 +58,7 @@ export default function App() {
   const [verifyId, setVerifyId] = useState(getVerifyIdFromUrl);
   const mainRef = useRef(null);
   const [selectedServiceCategory, setSelectedServiceCategory] = useState('all');
+  const [visiblePages, setVisiblePages] = useState({});
   const [activeCertificate, setActiveCertificate] = useState(null);
   const [introReady, setIntroReady] = useState(!!sessionStorage.getItem('vg_intro_done'));
   // On the home landing the college notice takes the screen straight after the splash, so the
@@ -141,10 +142,13 @@ export default function App() {
   }, [activeTab, verifyId]);
 
   // The verification route carries its ID in the path, so it cannot come from the static map.
-  const pathForTab = (tab) => (tab === 'verify' ? `/verify/${verifyId}` : tabToPathMap[tab] || '/');
+  const pathForTab = useCallback(
+    (tab) => (tab === 'verify' ? `/verify/${verifyId}` : tabToPathMap[tab] || '/'),
+    [verifyId]
+  );
 
   // Helper to sync browser URL bar with selected tab
-  const navigateTab = (tab, replace = false) => {
+  const navigateTab = useCallback((tab, replace = false) => {
     const targetPath = pathForTab(tab);
     if (window.location.pathname !== targetPath) {
       if (replace) {
@@ -153,7 +157,7 @@ export default function App() {
         window.history.pushState({ tab }, '', targetPath);
       }
     }
-  };
+  }, [pathForTab]);
 
   // Sync tab state when user navigates using browser back / forward buttons
   useEffect(() => {
@@ -181,6 +185,23 @@ export default function App() {
   useEffect(() => {
     api.getHealth().catch(() => {});
   }, []);
+
+  useEffect(() => {
+    api.getNavigation()
+      .then(({ pages }) => {
+        if (Array.isArray(pages)) {
+          setVisiblePages(Object.fromEntries(pages.map(page => [page.id, page.enabled])));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (visiblePages[activeTab] === false) {
+      setActiveTab('home');
+      navigateTab('home', true);
+    }
+  }, [activeTab, visiblePages, navigateTab]);
 
 
   // Scroll to top and ensure scrollbar is free on tab switch
@@ -232,6 +253,11 @@ export default function App() {
   }, [currentUser, activeTab]);
 
   const handleTabChange = (tab, replace = false) => {
+    if (visiblePages[tab] === false && tab !== 'client' && tab !== 'admin' && tab !== 'verify') {
+      setActiveTab('home');
+      navigateTab('home', replace);
+      return;
+    }
     if (currentUser && currentUser.userType === 'client' && (tab === 'internships' || tab === 'training')) {
       setActiveTab('client');
       navigateTab('client', replace);

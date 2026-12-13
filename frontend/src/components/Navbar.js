@@ -1,16 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import VeloraLogo from './VeloraLogo';
 import { tabToPathMap } from '../constants';
+import { api } from '../services/api';
+
+const DEFAULT_NAV_ITEMS = [
+  { id: 'home', label: 'Home', enabled: true, order: 1 },
+  { id: 'services', label: 'Services', enabled: true, order: 2 },
+  { id: 'company', label: 'Company', enabled: true, order: 3 },
+  { id: 'internships', label: 'Explore Internships', enabled: true, order: 4 },
+  { id: 'training', label: 'Training Programs', enabled: true, order: 5 }
+];
 
 // Modifier clicks must keep the browser's native behaviour (new tab / new window / copy link).
 const isPlainLeftClick = (event) =>
   event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
-function NavTab({ href, isActive, onActivate, hasPopup, expanded, children }) {
+function NavTab({ href, isActive, onActivate, hasPopup, expanded, style, children }) {
   return (
     <a
       href={href}
       className="nav-tab"
+      style={style}
       aria-current={isActive ? 'page' : undefined}
       aria-haspopup={hasPopup ? 'true' : undefined}
       aria-expanded={hasPopup ? expanded : undefined}
@@ -149,7 +159,7 @@ const SERVICE_MENU_LINKS = [
   { label: 'SEO & Digital Growth', category: 'seo' }
 ];
 
-function DrawerLink({ href, isActive, onActivate, activeBg = '#2563eb', activeSoft = '#eff6ff', children }) {
+function DrawerLink({ href, isActive, onActivate, activeBg = '#2563eb', activeSoft = '#eff6ff', style, children }) {
   return (
     <a
       href={href}
@@ -161,6 +171,7 @@ function DrawerLink({ href, isActive, onActivate, activeBg = '#2563eb', activeSo
         }
       }}
       style={{
+        ...style,
         padding: '0.75rem 1rem',
         borderRadius: '10px',
         textAlign: 'left',
@@ -190,12 +201,27 @@ export default function Navbar({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDrawerClosing, setIsDrawerClosing] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [navItems, setNavItems] = useState(DEFAULT_NAV_ITEMS);
+  const [pageVisibility, setPageVisibility] = useState({});
 
   const dropdownRef = useRef(null);
   const companyDropdownRef = useRef(null);
   const leaveTimerRef = useRef(null);
   const companyLeaveTimerRef = useRef(null);
   const drawerCloseTimerRef = useRef(null);
+
+  useEffect(() => {
+    api.getNavigation()
+      .then(({ items, pages }) => {
+        if (Array.isArray(items) && items.length) {
+          setNavItems([...items].sort((a, b) => a.order - b.order));
+        }
+        if (Array.isArray(pages)) {
+          setPageVisibility(Object.fromEntries(pages.map(page => [page.id, page.enabled])));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Dynamic scroll listener for transparent navbar effect
   useEffect(() => {
@@ -286,6 +312,11 @@ export default function Navbar({
   }, [isMobileMenuOpen, showServicesDropdown, showCompanyDropdown]);
 
   const isTransparent = activeTab === 'home' && !isScrolled;
+  const navItem = (id) => navItems.find(item => item.id === id);
+  const navEnabled = (id) => navItem(id)?.enabled !== false;
+  const navOrder = (id) => navItem(id)?.order || 99;
+  const pageEnabled = (id) => pageVisibility[id] !== false;
+  const companyVisible = pageEnabled('about') || pageEnabled('projects') || pageEnabled('careers');
 
   return (
     <nav aria-label="Primary" className={isTransparent ? 'nav-over-hero' : undefined} style={{
@@ -322,15 +353,19 @@ export default function Navbar({
 
         {/* Standard Navigation Tabs (Desktop Only) */}
         <div className="desktop-nav">
-            <NavTab href="/" isActive={activeTab === 'home'} onActivate={() => setActiveTab('home')}>
+          {navEnabled('home') && pageEnabled('home') && (
+            <NavTab href="/" isActive={activeTab === 'home'} style={{ order: navOrder('home') }} onActivate={() => setActiveTab('home')}>
               Home
             </NavTab>
+          )}
 
             {/* Services Tab - Global Enterprise Solutions */}
             {/* Static on purpose: the mega menu is a DOM child here, but resolves its box
                 against .navbar-shell so it can span the full navbar width. */}
-            <div 
+          {navEnabled('services') && pageEnabled('services') && (
+            <div
               ref={dropdownRef}
+              style={{ order: navOrder('services') }}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
@@ -435,9 +470,12 @@ export default function Navbar({
                 </div>
               </div>
             </div>
+          )}
 
+          {navEnabled('company') && companyVisible && (
             <div
               ref={companyDropdownRef}
+              style={{ position: 'relative', order: navOrder('company') }}
               onMouseEnter={() => {
                 if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
                 if (companyLeaveTimerRef.current) clearTimeout(companyLeaveTimerRef.current);
@@ -453,7 +491,6 @@ export default function Navbar({
                 if (companyLeaveTimerRef.current) clearTimeout(companyLeaveTimerRef.current);
                 setShowCompanyDropdown(true);
               }}
-              style={{ position: 'relative' }}
             >
               <NavTab
                 href={tabToPathMap.about}
@@ -504,6 +541,7 @@ export default function Navbar({
                   }}>
                     Company
                   </span>
+                  {pageEnabled('about') && (
                   <a
                     href={tabToPathMap.about}
                     className="dropdown-menu-item"
@@ -526,6 +564,8 @@ export default function Navbar({
                     <MenuArrow />
                     About Us
                   </a>
+                  )}
+                  {pageEnabled('projects') && (
                   <a
                     href={tabToPathMap.projects}
                     className="dropdown-menu-item"
@@ -548,6 +588,8 @@ export default function Navbar({
                     <MenuArrow />
                     Projects
                   </a>
+                  )}
+                  {pageEnabled('careers') && (
                   <a
                     href={tabToPathMap.careers}
                     className="dropdown-menu-item"
@@ -570,21 +612,28 @@ export default function Navbar({
                     <MenuArrow />
                     Careers
                   </a>
+                  )}
                 </div>
               </div>
             </div>
+          )}
 
+          {navEnabled('internships') && pageEnabled('internships') && (
             <NavTab
               href={tabToPathMap.internships}
               isActive={activeTab === 'internships'}
+              style={{ order: navOrder('internships') }}
               onActivate={() => setActiveTab('internships')}
             >
               Explore Internships
             </NavTab>
+          )}
 
-            <NavTab href={tabToPathMap.training} isActive={activeTab === 'training'} onActivate={() => setActiveTab('training')}>
+          {navEnabled('training') && pageEnabled('training') && (
+            <NavTab href={tabToPathMap.training} isActive={activeTab === 'training'} style={{ order: navOrder('training') }} onActivate={() => setActiveTab('training')}>
               Training Programs
             </NavTab>
+          )}
           </div>
 
         {/* Right Header Actions */}
@@ -678,15 +727,22 @@ export default function Navbar({
               animation: isDrawerClosing ? 'navbarDrawerOut 0.2s ease-in forwards' : 'navbarDrawerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1)'
             }}
           >
-            <DrawerLink href="/" isActive={activeTab === 'home'} onActivate={() => { setActiveTab('home'); closeMobileMenu(); }}>
+          {navEnabled('home') && pageEnabled('home') && (
+            <DrawerLink href="/" isActive={activeTab === 'home'} style={{ order: navOrder('home') }} onActivate={() => { setActiveTab('home'); closeMobileMenu(); }}>
               Home Overview
             </DrawerLink>
+          )}
 
-            <DrawerLink href={tabToPathMap.services} isActive={activeTab === 'services'} onActivate={() => { setActiveTab('services'); closeMobileMenu(); }}>
+          {navEnabled('services') && pageEnabled('services') && (
+            <DrawerLink href={tabToPathMap.services} isActive={activeTab === 'services'} style={{ order: navOrder('services') }} onActivate={() => { setActiveTab('services'); closeMobileMenu(); }}>
               Enterprise Services
             </DrawerLink>
+          )}
 
+          {navEnabled('company') && companyVisible && (
+            <>
             <div style={{
+              order: navOrder('company'),
               padding: '0.35rem 1rem 0.1rem',
               color: '#64748b',
               fontSize: '0.7rem',
@@ -697,6 +753,7 @@ export default function Navbar({
               Company
             </div>
 
+            {pageEnabled('about') && (
             <DrawerLink
               href={tabToPathMap.about}
               isActive={activeTab === 'about'}
@@ -704,7 +761,9 @@ export default function Navbar({
             >
               About Us
             </DrawerLink>
+            )}
 
+            {pageEnabled('projects') && (
             <DrawerLink
               href={tabToPathMap.projects}
               isActive={activeTab === 'projects'}
@@ -712,7 +771,9 @@ export default function Navbar({
             >
               Projects
             </DrawerLink>
+            )}
 
+            {pageEnabled('careers') && (
             <DrawerLink
               href={tabToPathMap.careers}
               isActive={activeTab === 'careers'}
@@ -720,20 +781,28 @@ export default function Navbar({
             >
               Careers
             </DrawerLink>
+            )}
+            </>
+          )}
 
+          {navEnabled('internships') && pageEnabled('internships') && (
             <DrawerLink
               href={tabToPathMap.internships}
               isActive={activeTab === 'internships'}
+              style={{ order: navOrder('internships') }}
               activeBg="#ff6b6b"
               activeSoft="#fff5f5"
               onActivate={() => { setActiveTab('internships'); closeMobileMenu(); }}
             >
               Explore Internships
             </DrawerLink>
+          )}
 
-            <DrawerLink href={tabToPathMap.training} isActive={activeTab === 'training'} onActivate={() => { setActiveTab('training'); closeMobileMenu(); }}>
+          {navEnabled('training') && pageEnabled('training') && (
+            <DrawerLink href={tabToPathMap.training} isActive={activeTab === 'training'} style={{ order: navOrder('training') }} onActivate={() => { setActiveTab('training'); closeMobileMenu(); }}>
               Guided Training Programs
             </DrawerLink>
+          )}
 
             <button
               onClick={() => {

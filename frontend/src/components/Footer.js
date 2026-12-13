@@ -57,7 +57,7 @@ export default function Footer({ setActiveTab }) {
             </p>
 
             <span style={{ fontSize: '0.8rem', color: 'rgb(96, 165, 250)', display: 'block', fontWeight: '600' }}>
-              Founded in 2026 by Abhishek Sah (Founder &amp; CEO) • Co-Founded by Krishna Sah (CTO) &amp; Rohit Sah (COO)
+              Founded by Rambilas Sah (Founder &amp; CEO) • Co-Founded by Krishna Sah (CTO) &amp; Rohit Sah (COO)
             </span>
           </div>
 
@@ -143,7 +143,7 @@ export default function Footer({ setActiveTab }) {
               <strong>Work model:</strong> Hybrid
             </p>
             <p style={{ fontSize: '0.84rem', marginBottom: '0.45rem', color: '#94a3b8' }}>
-              <strong>Phone:</strong> <a href="tel:+9779826031419" style={{ color: '#60a5fa' }}>+977 9826031419</a>
+              <strong>Phone:</strong> <a href="tel:+9779714642988" style={{ color: '#60a5fa' }}>+977 9714642988</a>
             </p>
             <p style={{ fontSize: '0.84rem', marginBottom: '0.35rem', color: '#94a3b8' }}>
               <strong>Email:</strong> <a href="mailto:info@velora-global.online" style={{ color: '#60a5fa' }}>info@velora-global.online</a>

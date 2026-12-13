@@ -26,7 +26,7 @@ export const ORG = {
   description:
     "Technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal, building software solutions for businesses and running project-based internships and practical tech training for students and working professionals.",
   email: "info@velora-global.online",
-  telephone: "+977-9826031419",
+  telephone: "+977-9714642988",
   founded: "2026",
   sameAs: [
     "https://www.linkedin.com/company/veloraglo-bal/",
@@ -41,7 +41,7 @@ export const ORG = {
  * not show, and no profile URLs are asserted because none could be verified.
  */
 export const PEOPLE = [
-  { slug: "abhishek-sah", name: "Abhishek Sah", jobTitle: "Founder & CEO", listedOn: "/team" },
+  { slug: "rambilas-sah", name: "Rambilas Sah", jobTitle: "Founder & CEO", listedOn: "/team" },
   { slug: "krishna-sah", name: "Krishna Sah", jobTitle: "Co-Founder & CTO", listedOn: "/team" },
   { slug: "rohit-sah", name: "Rohit Sah", jobTitle: "Co-Founder & COO", listedOn: "/team" },
   {
@@ -94,7 +94,7 @@ export const FAQS = {
     {
       question: "Who evaluates student project submissions?",
       answer:
-        "Project deliverables and code repositories are reviewed by our founding team: Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
+        "Project deliverables and code repositories are reviewed by our founding team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
     },
     {
       question: "What is the difference between the Internship and Training programs?",
@@ -131,7 +131,7 @@ export const FAQS = {
     {
       question: "Can we meet the team in person?",
       answer:
-        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Abhishek Sah and the delivery team."
+        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Rambilas Sah and the delivery team."
     },
     {
       question: "Do we need to choose the technology or platforms?",
@@ -202,7 +202,7 @@ export const FAQS = {
     {
       question: "Who runs Velora Global?",
       answer:
-        "Abhishek Sah is the Founder and CEO. Krishna Sah is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
+        "Rambilas Sah is the Founder and CEO. Krishna Sah is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
     },
     {
       question: "How do I contact Velora Global?",
@@ -428,7 +428,7 @@ function organizationNode() {
     "telephone": ORG.telephone,
     "foundingDate": ORG.founded,
     "sameAs": ORG.sameAs,
-    "founder": [{ "@id": personId("abhishek-sah") }],
+    "founder": [{ "@id": personId("rambilas-sah") }],
     "employee": personNodes().map((person) => ({ "@id": person["@id"] }))
   };
 }

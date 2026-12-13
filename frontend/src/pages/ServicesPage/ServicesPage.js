@@ -312,16 +312,16 @@ export default function ServicesPage({ selectedCategory = 'all', currentUser }) 
         id="svc-cta-title"
         eyebrow="Direct Leadership Consultation"
         title="Schedule a Face-to-Face Project Discussion"
-        text="Visit our office in Balkumari, Kathmandu, or book an interactive video session with Founder Abhishek Sah & our delivery team to discuss your project requirements."
+        text="Visit our office in Balkumari, Kathmandu, or book an interactive video session with Founder Rambilas Sah & our delivery team to discuss your project requirements."
         actions={
           <>
             <a
               className="svc-btn svc-btn--whatsapp"
-              href="https://wa.me/9779826031419?text=Hello%20Velora%20Global%20Team%2C%20I%20would%20like%20to%20schedule%20a%20face-to-face%20meeting%20to%20discuss%20a%20custom%20software%20project."
+              href="https://wa.me/9779714642988?text=Hello%20Velora%20Global%20Team%2C%20I%20would%20like%20to%20schedule%20a%20face-to-face%20meeting%20to%20discuss%20a%20custom%20software%20project."
               target="_blank"
               rel="noopener noreferrer"
             >
-              Schedule via WhatsApp (+977 9826031419)
+              Schedule via WhatsApp (+977 9714642988)
             </a>
             <button
               type="button"
@@ -335,7 +335,7 @@ export default function ServicesPage({ selectedCategory = 'all', currentUser }) 
         facts={[
           { label: 'Office Location', value: 'Balkumari, Ring Road, Kathmandu' },
           { label: 'Virtual Meeting', value: 'Google Meet / Zoom / WhatsApp' },
-          { label: 'Helpline', value: '+977 9826031419' }
+          { label: 'Helpline', value: '+977 9714642988' }
         ]}
       />
 

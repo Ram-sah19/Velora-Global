@@ -66,7 +66,7 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       status: 'Engineering Office',
       statLabel: 'How Work Is Led',
       statValue: 'Founder-reviewed scope, builds and handovers',
-      overview: 'Velora Global runs delivery from Kathmandu. Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO) lead discovery, architecture and project reviews from here, in person at our Balkumari office or over Google Meet / Zoom.',
+      overview: 'Velora Global runs delivery from Kathmandu. Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO) lead discovery, architecture and project reviews from here, in person at our Balkumari office or over Google Meet / Zoom.',
       highlights: [
         'Discovery meetings in Kathmandu or on video, whichever suits your team',
         'A written scope blueprint: architecture, wireframe roadmap, budget milestones and delivery schedule',

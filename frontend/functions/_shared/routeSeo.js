@@ -20,7 +20,7 @@ const SITE = "https://velora-global.online";
 const VERIFY_PATH = /^\/verify\/([A-Za-z0-9][A-Za-z0-9-]{3,31})$/;
 
 const HOMEPAGE = {
-  title: "Software Solutions, Internships & Training in Nepal | Velora Global",
+  title: "Velora Global | Software Solution, Intership & Training in Nepal",
   description:
     "Custom software solutions for businesses in Nepal, plus real-project internships and practical tech training for students. Built from Bengaluru and Kathmandu, delivered remotely.",
   canonical: SITE + "/",
@@ -58,7 +58,7 @@ const TRAINING = {
 const TEAM = {
   title: "Executive Leadership & Mentors | Velora Global",
   description:
-    "Meet the Velora Global leadership team: Abhishek Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.",
+    "Meet the Velora Global leadership team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.",
   canonical: SITE + "/team",
   graph: "team"
 };

@@ -303,7 +303,7 @@ export default function InternshipsPage({ activeRole, onApplySuccess, currentUse
             </a>
             <a
               className="svc-btn svc-btn--whatsapp"
-              href="https://wa.me/9779826031419?text=Hello%20Velora%20Global%20Team%2C%20I%20would%20like%20to%20ask%20about%20an%20internship%20track."
+              href="https://wa.me/9779714642988?text=Hello%20Velora%20Global%20Team%2C%20I%20would%20like%20to%20ask%20about%20an%20internship%20track."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -314,7 +314,7 @@ export default function InternshipsPage({ activeRole, onApplySuccess, currentUse
         facts={[
           { label: 'Office Location', value: 'Balkumari, Ring Road, Kathmandu' },
           { label: 'How you apply', value: 'Internship application form' },
-          { label: 'Helpline', value: '+977 9826031419' }
+          { label: 'Helpline', value: '+977 9714642988' }
         ]}
       />
 
