@@ -9,7 +9,7 @@ const FOUNDERS = [
   {
     name: 'Rambilas Sah',
     role: 'Founder & CEO • Full Stack & AI/ML Engineer',
-    image: '/media/rambilas_sah.jpg',
+    image: '/media/abhishek_sah.jpg',
     bio: 'Full Stack Developer and AI/ML Engineer from Nepal. Leading platform engineering, open-source innovation, enterprise solutions, and career mentorship for global engineering talent.',
     expertise: ['Full Stack Development', 'AI/ML Engineering', 'Enterprise Systems', 'System Architecture', 'Tech Leadership']
   },
@@ -30,7 +30,7 @@ const FOUNDERS = [
   {
     name: 'Shivshankar Sah',
     role: 'Contracts & Operations Director',
-    image: '/media/shivshankar_sah.jpg',
+    image: '/media/shivshankar_anime.svg',
     bio: 'Directs enterprise contracts, corporate agreements, vendor operations, institutional MoUs, and legal compliance workflows for all student and client engagements.',
     expertise: ['Contracts Strategy', 'Corporate MoUs', 'SLA Compliance', 'Vendor Operations']
   }

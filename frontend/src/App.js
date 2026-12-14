@@ -199,7 +199,9 @@ export default function App() {
   useEffect(() => {
     if (visiblePages[activeTab] === false) {
       setActiveTab('home');
-      navigateTab('home', true);
+      if (window.location.pathname !== '/') {
+        window.history.replaceState({ tab: 'home' }, '', '/');
+      }
     }
   }, [activeTab, visiblePages, navigateTab]);
 
