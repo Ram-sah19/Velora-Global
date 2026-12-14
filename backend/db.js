@@ -58,7 +58,7 @@ const initialData = {
       email: "shivshankar@veloraglobal.com",
       role: "Contracts & Operations Director",
       userType: "admin",
-      avatar: "/media/shivshankar_sah.jpg",
+      avatar: "/media/shivshankar_anime.svg",
       bio: "Contracts and Operations Director overseeing corporate agreements and compliance."
     },
     {

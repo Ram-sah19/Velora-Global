@@ -164,7 +164,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <img
-              src="/media/rambilas_sah.jpg"
+              src="/media/abhishek_sah.jpg"
               alt="Rambilas Sah"
               style={{ width: '65px', height: '65px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #2563eb' }}
             />
