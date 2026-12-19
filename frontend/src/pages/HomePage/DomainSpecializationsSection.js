@@ -2,12 +2,12 @@ import React from 'react';
 import { SERVICES_CATALOG } from '../../content/siteFacts';
 
 const SERVICE_IMAGES = {
-  'Custom Web Application Development': '/media/svc-web-apps.jpg',
-  'Mobile App Development': '/media/svc-mobile.jpg',
-  'AI Chatbots & Intelligent Agents': '/media/svc-ai-agents.jpg',
-  'SEO & Digital Growth': '/media/svc-seo.jpg',
-  'Digital Marketing': '/media/svc-marketing.jpg',
-  'Website Maintenance & Support': '/media/svc-support.jpg'
+  'Custom Web Application Development': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=88',
+  'Mobile App Development': 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=88',
+  'AI Chatbots & Intelligent Agents': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=88',
+  'SEO & Digital Growth': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=88',
+  'Digital Marketing': 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=88',
+  'Website Maintenance & Support': 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=88'
 };
 
 export default function DomainSpecializationsSection({ onServicesClick }) {
@@ -27,7 +27,7 @@ export default function DomainSpecializationsSection({ onServicesClick }) {
                 <img
                   className="hp-mosaic__image"
                   src={SERVICE_IMAGES[service.name]}
-                  alt=""
+                  alt={`${service.name} service`}
                   width="900"
                   height="600"
                   loading="lazy"

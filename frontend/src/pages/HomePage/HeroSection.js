@@ -78,7 +78,7 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
 
       const isAtTop = window.scrollY <= 10;
 
-      // If we are at the top and the user scrolls UP while unfrozen (step 4), re-freeze and reverse!
+      // Scrolling back to the top restores the final story step.
       if (isAtTop && !isFrozen && e.deltaY < -15) {
         e.preventDefault();
         if (isTransitioningRef.current) return;
@@ -378,49 +378,6 @@ export default function HeroSection({ onExploreClick, onTrainingClick, onService
 
                 {/* CTA Buttons — delay 320ms */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', alignItems: 'flex-start', ...reveal(320) }}>
-                  {/* Row 1: Explore Internships & Tech Training */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                    <button 
-                      onClick={() => unlockAndExplore(onExploreClick)} 
-                      style={{
-                        padding: '0.75rem 1.6rem',
-                        fontSize: '0.92rem',
-                        fontWeight: '800',
-                        color: '#ffffff',
-                        background: '#ff5454',
-                        border: 'none',
-                        borderRadius: '9999px',
-                        boxShadow: '0 4px 18px rgba(255, 84, 84, 0.4)',
-                        cursor: 'pointer',
-                        transition: 'all 0.18s ease'
-                      }}
-                      onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 22px rgba(255, 84, 84, 0.55)'; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 18px rgba(255, 84, 84, 0.4)'; }}
-                    >
-                      Explore Internships
-                    </button>
-
-                    <button 
-                      onClick={() => unlockAndExplore(onTrainingClick)} 
-                      style={{
-                        padding: '0.75rem 1.6rem',
-                        fontSize: '0.92rem',
-                        fontWeight: '800',
-                        color: '#ffffff',
-                        background: '#1d68ff',
-                        border: 'none',
-                        borderRadius: '9999px',
-                        boxShadow: '0 4px 18px rgba(29, 104, 255, 0.4)',
-                        cursor: 'pointer',
-                        transition: 'all 0.18s ease'
-                      }}
-                      onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 6px 22px rgba(29, 104, 255, 0.55)'; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 18px rgba(29, 104, 255, 0.4)'; }}
-                    >
-                      Tech Training
-                    </button>
-                  </div>
-
                   {/* Row 2: Enterprise Solutions ➔ */}
                   <div>
                     <button 

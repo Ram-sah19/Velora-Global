@@ -43,7 +43,7 @@ exports.evaluateTask = async (req, res) => {
       studentId: task.studentId,
       studentName: task.studentName,
       programTitle: task.programTitle,
-      evaluatorName: evaluatorName || 'Rambilas Sah (Founder & CEO)',
+      evaluatorName: evaluatorName || 'Abhishek Sah (Founder & CEO)',
       scores: {
         qualityOfWork: q,
         technicalSkills: t,
@@ -71,7 +71,7 @@ exports.evaluateTask = async (req, res) => {
       issueDate: new Date().toISOString().split('T')[0],
       duration: '8 Weeks',
       grade,
-      founderSignature: 'Rambilas Sah',
+      founderSignature: 'Abhishek Sah',
       founderTitle: 'Founder & CEO',
       verificationUrl: `https://velora-global.online/verify/${certId}`
     });

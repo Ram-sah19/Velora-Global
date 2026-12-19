@@ -8,7 +8,7 @@ const DEFAULT_NAV_ITEMS = [
   { id: 'services', label: 'Services', enabled: true, order: 2 },
   { id: 'company', label: 'Company', enabled: true, order: 3 },
   { id: 'internships', label: 'Explore Internships', enabled: true, order: 4 },
-  { id: 'training', label: 'Training Programs', enabled: true, order: 5 }
+  { id: 'life', label: 'Life at Velora Global', enabled: true, order: 5 }
 ];
 
 // Modifier clicks must keep the browser's native behaviour (new tab / new window / copy link).
@@ -316,7 +316,7 @@ export default function Navbar({
   const navEnabled = (id) => navItem(id)?.enabled !== false;
   const navOrder = (id) => navItem(id)?.order || 99;
   const pageEnabled = (id) => pageVisibility[id] !== false;
-  const companyVisible = pageEnabled('about') || pageEnabled('projects') || pageEnabled('careers');
+  const companyVisible = pageEnabled('about') || pageEnabled('projects') || pageEnabled('careers') || pageEnabled('training');
 
   return (
     <nav aria-label="Primary" className={isTransparent ? 'nav-over-hero' : undefined} style={{
@@ -591,7 +591,7 @@ export default function Navbar({
                   )}
                   {pageEnabled('careers') && (
                   <a
-                    href={tabToPathMap.careers}
+                    href={`${tabToPathMap.life}#careers`}
                     className="dropdown-menu-item"
                     style={{
                       display: 'flex',
@@ -604,13 +604,37 @@ export default function Navbar({
                     onClick={(event) => {
                       if (isPlainLeftClick(event)) {
                         event.preventDefault();
-                        setActiveTab('careers');
+                        setActiveTab('life', false, '#careers');
                         setShowCompanyDropdown(false);
                       }
                     }}
                   >
                     <MenuArrow />
                     Careers
+                  </a>
+                  )}
+                  {pageEnabled('training') && (
+                  <a
+                    href={tabToPathMap.training}
+                    className="dropdown-menu-item"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.65rem',
+                      padding: '0.4rem 0',
+                      color: '#3f3f46',
+                      fontSize: '0.84rem'
+                    }}
+                    onClick={(event) => {
+                      if (isPlainLeftClick(event)) {
+                        event.preventDefault();
+                        setActiveTab('training');
+                        setShowCompanyDropdown(false);
+                      }
+                    }}
+                  >
+                    <MenuArrow />
+                    Training Programs
                   </a>
                   )}
                 </div>
@@ -629,11 +653,17 @@ export default function Navbar({
             </NavTab>
           )}
 
-          {navEnabled('training') && pageEnabled('training') && (
-            <NavTab href={tabToPathMap.training} isActive={activeTab === 'training'} style={{ order: navOrder('training') }} onActivate={() => setActiveTab('training')}>
-              Training Programs
+          {navEnabled('life') && pageEnabled('life') && (
+            <NavTab
+              href={tabToPathMap.life}
+              isActive={activeTab === 'life'}
+              style={{ order: navOrder('life') }}
+              onActivate={() => setActiveTab('life')}
+            >
+              Life at Velora Global
             </NavTab>
           )}
+
           </div>
 
         {/* Right Header Actions */}
@@ -775,13 +805,24 @@ export default function Navbar({
 
             {pageEnabled('careers') && (
             <DrawerLink
-              href={tabToPathMap.careers}
+              href={`${tabToPathMap.life}#careers`}
               isActive={activeTab === 'careers'}
-              onActivate={() => { setActiveTab('careers'); closeMobileMenu(); }}
+              onActivate={() => { setActiveTab('life', false, '#careers'); closeMobileMenu(); }}
             >
               Careers
             </DrawerLink>
             )}
+
+            {pageEnabled('training') && (
+            <DrawerLink
+              href={tabToPathMap.training}
+              isActive={activeTab === 'training'}
+              onActivate={() => { setActiveTab('training'); closeMobileMenu(); }}
+            >
+              Training Programs
+            </DrawerLink>
+            )}
+
             </>
           )}
 
@@ -798,11 +839,17 @@ export default function Navbar({
             </DrawerLink>
           )}
 
-          {navEnabled('training') && pageEnabled('training') && (
-            <DrawerLink href={tabToPathMap.training} isActive={activeTab === 'training'} style={{ order: navOrder('training') }} onActivate={() => { setActiveTab('training'); closeMobileMenu(); }}>
-              Guided Training Programs
+          {navEnabled('life') && pageEnabled('life') && (
+            <DrawerLink
+              href={tabToPathMap.life}
+              isActive={activeTab === 'life'}
+              style={{ order: navOrder('life') }}
+              onActivate={() => { setActiveTab('life'); closeMobileMenu(); }}
+            >
+              Life at Velora Global
             </DrawerLink>
           )}
+
 
             <button
               onClick={() => {

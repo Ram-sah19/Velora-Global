@@ -57,7 +57,7 @@ export default function Footer({ setActiveTab }) {
             </p>
 
             <span style={{ fontSize: '0.8rem', color: 'rgb(96, 165, 250)', display: 'block', fontWeight: '600' }}>
-              Founded by Rambilas Sah (Founder &amp; CEO) • Co-Founded by Krishna Sah (CTO) &amp; Rohit Sah (COO)
+              Founded by Abhishek Sah • Co-Founded by Krishna Rouniyar (CTO) &amp; Rohit Sah (COO)
             </span>
           </div>
 
@@ -93,6 +93,11 @@ export default function Footer({ setActiveTab }) {
               <li>
                 <a href="/training" onClick={(e) => { e.preventDefault(); setActiveTab('training'); }} style={{ background: 'none', color: '#94a3b8', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'none', fontSize: 'inherit' }}>
                   Training Programs
+                </a>
+              </li>
+              <li>
+                <a href="/life-at-velora-global" onClick={(e) => { e.preventDefault(); setActiveTab('life'); }} style={{ background: 'none', color: '#94a3b8', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'none', fontSize: 'inherit' }}>
+                  Life at Velora Global
                 </a>
               </li>
               <li>
@@ -137,7 +142,7 @@ export default function Footer({ setActiveTab }) {
           <div>
             <h4 style={{ color: '#ffffff', fontSize: '1.05rem', marginBottom: '1rem' }}>Contact</h4>
             <p style={{ fontSize: '0.84rem', marginBottom: '0.45rem', color: '#cbd5e1', lineHeight: '1.45' }}>
-              <strong>Headquarters:</strong> Bengaluru, India
+              <strong>Headquarters:</strong> Balkumari, Kathmandu, Nepal
             </p>
             <p style={{ fontSize: '0.84rem', marginBottom: '0.45rem', color: '#cbd5e1', lineHeight: '1.45' }}>
               <strong>Work model:</strong> Hybrid

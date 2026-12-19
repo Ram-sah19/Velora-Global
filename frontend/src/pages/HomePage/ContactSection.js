@@ -118,8 +118,7 @@ export default function ContactSection() {
               >
                 <p className="hp-contact__primary">Velora Global Technologies</p>
                 <p className="hp-contact__text">
-                  Bengaluru, Karnataka, India — head office<br />
-                  Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal (Postal Code: 44600)
+                  Balkumari, Ring Road, Kathmandu Valley, Bagmati Province, Nepal — headquarters (Postal Code: 44600)
                 </p>
                 <a
                   className="hp-contact__link"
@@ -178,7 +177,7 @@ export default function ContactSection() {
                   </svg>
                 }
               >
-                <p className="hp-contact__primary">We reply from Bengaluru (UTC+5:30) and Kathmandu (UTC+5:45).</p>
+                <p className="hp-contact__primary">We reply from Kathmandu (UTC+5:45).</p>
                 <p className="hp-contact__text">
                   Applications and inquiries are read by the founding team, so replies can take a few days.
                 </p>

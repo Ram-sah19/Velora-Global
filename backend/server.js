@@ -88,8 +88,8 @@ const SITE_MARKDOWN = `# Velora Global — Tech Training, Internships & Software
 - **Time zone**: Kathmandu, UTC+5:45
 
 ## Team
-- **Rambilas Sah** — Founder & CEO
-- **Krishna Sah** — Co-Founder & CTO
+- **Abhishek Sah** — Founder & CEO
+- **Krishna Rouniyar** — Co-Founder & CTO
 - **Rohit Sah** — Co-Founder & COO
 - **Shivshankar Sah** — Contracts & Operations Director
 - **Ram Sah** — Website & Engineering

@@ -54,6 +54,7 @@ const NOT_FOUND_HTML = `<!DOCTYPE html>
         <a href="/services">Services</a>
         <a href="/internships">Internships</a>
         <a href="/training">Training</a>
+        <a href="/life-at-velora-global">Life at Velora Global</a>
         <a href="/about">About</a>
         <a href="/team">Team</a>
       </nav>

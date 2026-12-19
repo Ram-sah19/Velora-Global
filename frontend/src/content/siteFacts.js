@@ -16,16 +16,16 @@ export const ORG_FACTS = {
   email: "info@velora-global.online",
   telephone: "+977-9714642988",
   founded: "2026",
-  headquarters: "Bengaluru, India",
+  headquarters: "Balkumari, Kathmandu, Nepal",
   office: "Balkumari, Kathmandu, Nepal",
   workModel: "Hybrid",
   description:
-    "Technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal, building software solutions for businesses and running project-based internships and practical tech training for students and working professionals."
+    "Technology company headquartered in Balkumari, Kathmandu, Nepal, building software solutions for businesses and running project-based internships and practical tech training for students and working professionals."
 };
 
 export const LEADERSHIP = [
-  { name: "Rambilas Sah", jobTitle: "Founder & CEO" },
-  { name: "Krishna Sah", jobTitle: "Co-Founder & CTO" },
+  { name: "Abhishek Sah", jobTitle: "Founder & CEO" },
+  { name: "Krishna Rouniyar", jobTitle: "Co-Founder & CTO" },
   { name: "Rohit Sah", jobTitle: "Co-Founder & COO" },
   { name: "Shivshankar Sah", jobTitle: "Contracts & Operations Director" },
   { name: "Aayush Shrestha", jobTitle: "Technical Programs Lead" },
@@ -174,7 +174,7 @@ export const ENGAGEMENT_STEPS = [
   {
     name: "1-on-1 Discovery Meeting",
     text:
-      "We meet in person at our Bengaluru head office or our Balkumari office in Kathmandu, or over Google Meet / Zoom, to understand your business model, target audience and feature goals."
+      "We meet in person at our headquarters in Balkumari, Kathmandu, or over Google Meet / Zoom, to understand your business model, target audience and feature goals."
   },
   {
     name: "Tailored Scope Blueprint",
@@ -198,7 +198,7 @@ export const FAQS = {
     {
       question: "What does Velora Global do?",
       answer:
-        "Velora Global is a technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal. It builds custom web applications, cross-platform iOS and Android mobile apps and AI chatbot systems for business clients, and runs project-driven internships and guided training programs for students and working professionals."
+        "Velora Global is a technology company headquartered in Balkumari, Kathmandu, Nepal. It builds custom web applications, cross-platform iOS and Android mobile apps and AI chatbot systems for business clients, and runs project-driven internships and guided training programs for students and working professionals."
     },
     {
       question: "Are Velora Global internship certificates verifiable?",
@@ -208,7 +208,7 @@ export const FAQS = {
     {
       question: "Who evaluates student project submissions?",
       answer:
-        "Project deliverables and code repositories are reviewed by our founding team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
+        "Project deliverables and code repositories are reviewed by our founding team: Abhishek Sah (Founder & CEO), Krishna Rouniyar (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
     },
     {
       question: "What is the difference between the Internship and Training programs?",
@@ -245,7 +245,7 @@ export const FAQS = {
     {
       question: "Can we meet the team in person?",
       answer:
-        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Rambilas Sah and the delivery team."
+        "Yes. Discovery meetings are held at our headquarters in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with the founding team and the delivery team."
     },
     {
       question: "Do we need to choose the technology or platforms?",
@@ -311,17 +311,17 @@ export const FAQS = {
     {
       question: "What kind of organization is Velora Global?",
       answer:
-        "Velora Global is a technology company with its head office in Bengaluru, India and an engineering office in Kathmandu, Nepal. It has two sides: a software team that builds web, mobile and AI systems for business clients, and a training arm that runs project-driven internships and guided programs for students and working professionals."
+        "Velora Global is a technology company headquartered in Kathmandu, Nepal. It has two sides: a software team that builds web, mobile and AI systems for business clients, and a training arm that runs project-driven internships and guided programs for students and working professionals."
     },
     {
       question: "Who runs Velora Global?",
       answer:
-        "Rambilas Sah is the Founder and CEO. Krishna Sah is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
+        "Abhishek Sah is the Founder and CEO. Krishna Rouniyar is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
     },
     {
       question: "How do I contact Velora Global?",
       answer:
-        "Email info@velora-global.online for general enquiries, call or message the number published in the site footer, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Bengaluru or Kathmandu."
+        "Email info@velora-global.online for general enquiries, call or message the number published in the site footer, or submit the project enquiry form on the services page. We work remotely and can also meet in person at our Kathmandu headquarters."
     }
   ]
 };
@@ -442,7 +442,7 @@ export const ANSWER_BLOCKS = {
   about: {
     heading: "What kind of company is Velora Global?",
     answer:
-      "Velora Global is a technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal, and two sides that share the same engineers. One side builds software for clients: web applications, cross-platform mobile apps and AI chatbot systems. The other side runs talent programs: project-driven internships and instructor-led training for students and working professionals, run both in person and remotely.",
+      "Velora Global is a technology company headquartered in Kathmandu, Nepal, and has two sides that share the same engineers. One side builds software for clients: web applications, cross-platform mobile apps and AI chatbot systems. The other side runs talent programs: project-driven internships and instructor-led training for students and working professionals, run both in person and remotely.",
     specs: [
       {
         label: "What we build",
@@ -462,7 +462,7 @@ export const ANSWER_BLOCKS = {
       {
         label: "Where we operate",
         text:
-          "From our head office in Bengaluru, India, and our engineering office in Balkumari, Kathmandu, Nepal. Client discovery meetings can be held in person at either office or over Google Meet or Zoom, and programs run both in person and remotely."
+          "From our headquarters in Balkumari, Kathmandu, Nepal. Client discovery meetings can be held in person at the Kathmandu office or over Google Meet or Zoom, and programs run both in person and remotely."
       }
     ]
   }

@@ -9,7 +9,7 @@ const DEFAULT_ITEMS = [
   { id: 'services', label: 'Services', enabled: true, order: 2 },
   { id: 'company', label: 'Company', enabled: true, order: 3 },
   { id: 'internships', label: 'Explore Internships', enabled: true, order: 4 },
-  { id: 'training', label: 'Training Programs', enabled: true, order: 5 }
+  { id: 'life', label: 'Life at Velora Global', enabled: true, order: 5 }
 ];
 const ALLOWED_IDS = new Set(DEFAULT_ITEMS.map(item => item.id));
 const DEFAULT_PAGES = [
@@ -20,6 +20,7 @@ const DEFAULT_PAGES = [
   { id: 'team', label: 'Team', enabled: true },
   { id: 'internships', label: 'Internships', enabled: true },
   { id: 'training', label: 'Training', enabled: true },
+  { id: 'life', label: 'Life at Velora Global', enabled: true },
   { id: 'projects', label: 'Projects', enabled: true },
   { id: 'privacy', label: 'Privacy Policy', enabled: true },
   { id: 'terms', label: 'Terms & Conditions', enabled: true }
@@ -30,29 +31,49 @@ async function readNavigation() {
   try {
     if (getIsConnected()) {
       const setting = await SiteSetting.findOne({ key: 'public_navigation' }).lean();
-      if (setting?.value) return setting.value;
+      if (Array.isArray(setting?.value)) {
+        return DEFAULT_ITEMS.map(defaultItem => ({
+          ...defaultItem,
+          enabled: setting.value.find(item => item.id === defaultItem.id)?.enabled !== false,
+          order: DEFAULT_ITEMS.findIndex(item => item.id === defaultItem.id) + 1
+        }));
+      }
     }
   } catch (err) {}
 
-  return readLocalDb().navigation || DEFAULT_ITEMS;
+  const saved = readLocalDb().navigation;
+  if (!Array.isArray(saved)) return DEFAULT_ITEMS;
+  return DEFAULT_ITEMS.map(defaultItem => ({
+    ...defaultItem,
+    enabled: saved.find(item => item.id === defaultItem.id)?.enabled !== false,
+    order: DEFAULT_ITEMS.findIndex(item => item.id === defaultItem.id) + 1
+  }));
 }
 
 router.get('/', async (req, res) => {
   const items = await readNavigation();
   let pages = readLocalDb().pageVisibility || DEFAULT_PAGES;
+  let collegeCollaborationEnabled = readLocalDb().collegeCollaborationEnabled === true;
   try {
     if (getIsConnected()) {
       const setting = await SiteSetting.findOne({ key: 'public_page_visibility' }).lean();
       if (setting?.value) pages = setting.value;
+      const collegeSetting = await SiteSetting.findOne({ key: 'public_college_collaboration' }).lean();
+      if (typeof collegeSetting?.value?.enabled === 'boolean') {
+        collegeCollaborationEnabled = collegeSetting.value.enabled;
+      }
     }
   } catch (err) {}
-  res.json({ items, pages });
+  res.json({ items, pages, collegeCollaborationEnabled });
 });
 
 router.put('/', requireAdmin, async (req, res) => {
   const incoming = Array.isArray(req.body.items) ? req.body.items : null;
   const incomingPages = Array.isArray(req.body.pages) ? req.body.pages : null;
   if (!incoming) return res.status(400).json({ error: 'Navigation items are required.' });
+  const incomingCollegeEnabled = typeof req.body.collegeCollaborationEnabled === 'boolean'
+    ? req.body.collegeCollaborationEnabled
+    : (readLocalDb().collegeCollaborationEnabled === true);
 
   const items = incoming
     .filter(item => ALLOWED_IDS.has(item.id))
@@ -77,6 +98,7 @@ router.put('/', requireAdmin, async (req, res) => {
   const db = readLocalDb();
   db.navigation = items;
   db.pageVisibility = pages;
+  db.collegeCollaborationEnabled = incomingCollegeEnabled;
   writeLocalDb(db);
 
   try {
@@ -91,10 +113,15 @@ router.put('/', requireAdmin, async (req, res) => {
         { key: 'public_page_visibility', value: pages },
         { upsert: true, new: true }
       );
+      await SiteSetting.findOneAndUpdate(
+        { key: 'public_college_collaboration' },
+        { key: 'public_college_collaboration', value: { enabled: incomingCollegeEnabled } },
+        { upsert: true, new: true }
+      );
     }
   } catch (err) {}
 
-  res.json({ items, pages });
+  res.json({ items, pages, collegeCollaborationEnabled: incomingCollegeEnabled });
 });
 
 module.exports = router;

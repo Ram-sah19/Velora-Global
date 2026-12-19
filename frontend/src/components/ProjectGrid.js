@@ -34,7 +34,7 @@ export default function ProjectGrid({ projects }) {
               <img
                 className="concept-image"
                 src={project.image}
-                alt=""
+                alt={`${project.title} concept`}
                 width="900"
                 height="600"
                 loading="lazy"

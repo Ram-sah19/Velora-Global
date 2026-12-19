@@ -15,7 +15,7 @@ const evaluationSchema = new mongoose.Schema({
   studentId: { type: String },
   studentName: { type: String },
   programTitle: { type: String },
-  evaluatorName: { type: String, default: 'Rambilas Sah (Founder & CEO)' },
+  evaluatorName: { type: String, default: 'Abhishek Sah (Founder & CEO)' },
   scores: scoreSchema,
   overallScore: { type: Number },
   grade: { type: String },

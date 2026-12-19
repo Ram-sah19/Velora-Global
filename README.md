@@ -10,8 +10,8 @@
 **Velora Global** is a modern MERN stack platform designed to empower students and early-career developers with practical project experience, executive mentorship, and official verified certifications across 10 specialized technology and design domains.
 
 Founding Leadership:
-- **Rambilas Sah** — Founder & CEO
-- **Krishna Sah** — Co-Founder & CTO
+- **Abhishek Sah** — Founder & CEO
+- **Krishna Rouniyar** — Co-Founder & CTO
 - **Rohit Sah** — Co-Founder & COO
 - **Shivshankar Sah** — Contracts & Operations Director
 
@@ -150,4 +150,4 @@ The artifact contains the built frontend and backend source for that release.
 ## License & Ownership
 
 © 2026 **Velora Global**. All rights reserved.  
-Founded by **Rambilas Sah** (Founder & CEO) • Co-Founded by **Krishna Sah** (Co-Founder & CTO) & **Rohit Sah** (Co-Founder & COO).
+Founded by **Abhishek Sah** (Founder & CEO) • Co-Founded by **Krishna Rouniyar** (Co-Founder & CTO) & **Rohit Sah** (Co-Founder & COO).

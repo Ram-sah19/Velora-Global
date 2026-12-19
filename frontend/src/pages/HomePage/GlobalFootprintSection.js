@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import SectionHead from '../../components/SectionHead';
-import { ENGAGEMENT_STEPS, SERVICES_CATALOG } from '../../content/siteFacts';
+import { ENGAGEMENT_STEPS, ORG_FACTS, SERVICES_CATALOG } from '../../content/siteFacts';
 
 const PRINCIPLES = [
   {
@@ -36,45 +35,48 @@ const PRINCIPLES = [
 ];
 
 export default function GlobalFootprintSection({ onServicesClick }) {
-  const [activeHubId, setActiveHubId] = useState('india');
+  const [activeHubId, setActiveHubId] = useState('nepal');
 
   const hubs = [
     {
-      id: 'india',
-      code: 'IN',
-      country: 'India',
-      city: 'Bengaluru & Delhi NCR',
-      role: 'Client Delivery & Engagements',
-      timezone: 'IST (UTC +5:30)',
-      status: 'Head Office',
-      statLabel: 'How We Coordinate',
-      statValue: 'Same-day reviews in overlapping hours',
-      overview: 'Our head office is in Bengaluru, working with Indian clients in their own time zone, so work there usually turns around the same day. Discovery calls, sprint demos and reviews land inside overlapping business hours; engagements in Delhi NCR are coordinated remotely. Our engineering office in Balkumari, Kathmandu runs delivery, and internship and training certificates are issued from either office.',
-      highlights: [
-        'Cross-platform iOS and Android applications for customer-facing services',
-        'Search visibility work that opens with a written audit and closes with a report',
-        'Content and feature updates once your system is live'
-      ]
-    },
-    {
       id: 'nepal',
+      mapX: 668,
+      mapY: 236,
       code: 'NP',
       country: 'Nepal',
       city: 'Kathmandu',
-      role: 'Client Delivery & Architecture Hub',
+      role: 'Headquarters & Architecture Hub',
       timezone: 'NPT (UTC +5:45)',
-      status: 'Engineering Office',
+      status: 'Head Office',
       statLabel: 'How Work Is Led',
       statValue: 'Founder-reviewed scope, builds and handovers',
-      overview: 'Velora Global runs delivery from Kathmandu. Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO) lead discovery, architecture and project reviews from here, in person at our Balkumari office or over Google Meet / Zoom.',
-      highlights: [
-        'Discovery meetings in Kathmandu or on video, whichever suits your team',
-        'A written scope blueprint: architecture, wireframe roadmap, budget milestones and delivery schedule',
-        'Launch, staff training and 30 days of dedicated post-launch support'
+      locations: [
+        { name: 'Balkumari (HQ)', detail: 'Ring Road, Kathmandu' }
+      ]
+    },
+    {
+      id: 'india',
+      mapX: 652,
+      mapY: 252,
+      code: 'IN',
+      country: 'India',
+      city: 'Bengaluru & Delhi NCR',
+      role: 'Regional Client Delivery',
+      timezone: 'IST (UTC +5:30)',
+      status: 'Regional Delivery',
+      statLabel: 'How We Coordinate',
+      statValue: 'Same-day reviews in overlapping hours',
+      locations: [
+        { name: 'Bengaluru', detail: 'South India delivery hub' },
+        { name: 'Delhi NCR', detail: 'North India operations' },
+        { name: 'Shared timezone', detail: 'IST (UTC +5:30)' },
+        { name: 'Overlap window', detail: '5:30 AM - 6:30 PM NPT' }
       ]
     },
     {
       id: 'usa',
+      mapX: 226,
+      mapY: 225,
       code: 'US',
       country: 'United States',
       city: 'Eastern & Pacific time',
@@ -83,15 +85,17 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
       statValue: 'Written handovers so reviews continue the same day',
-      overview: 'US-based clients work with us asynchronously. Handovers are written up so a review that ends in India continues the same day in US hours, and calls are scheduled in your early morning or evening.',
-      highlights: [
-        'Customer portals, booking platforms and internal business management systems',
-        'Digital assistants that answer customer questions from your own documents',
-        'Live demos on staging builds while both teams are online'
+      locations: [
+        { name: 'Eastern Time', detail: 'EST (UTC -5)' },
+        { name: 'Pacific Time', detail: 'PST (UTC -8)' },
+        { name: 'Async workflow', detail: 'Written documentation' },
+        { name: 'Call windows', detail: 'Early AM or evening US time' }
       ]
     },
     {
       id: 'australia',
+      mapX: 812,
+      mapY: 400,
       code: 'AU',
       country: 'Australia',
       city: 'Sydney & Melbourne',
@@ -100,15 +104,17 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
       statValue: 'Four and a half hours ahead of Bengaluru',
-      overview: 'AEST sits ahead of us, so Australian work tends to land at the start of our day. Reviews come back the same calendar day for anything sent before our evening.',
-      highlights: [
-        'Page speed, content and technical structure work from the written SEO audit',
-        'Hosting, migration and uptime monitoring for systems already in production',
-        'Milestone reviews written up so nothing waits on a timezone gap'
+      locations: [
+        { name: 'Sydney', detail: 'Primary delivery window' },
+        { name: 'Melbourne', detail: 'Secondary hub' },
+        { name: 'AEST (UTC +10)', detail: 'Ahead of our day' },
+        { name: 'Same-day reviews', detail: 'Morning our time' }
       ]
     },
     {
       id: 'bangladesh',
+      mapX: 682,
+      mapY: 250,
       code: 'BD',
       country: 'Bangladesh',
       city: 'Dhaka',
@@ -117,15 +123,17 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
       statValue: 'Half an hour ahead of Bengaluru',
-      overview: 'Dhaka overlaps almost fully with our working day, which makes live calls easy to schedule. Scope documents, sprint demos and support follow the same process as everywhere else we work.',
-      highlights: [
-        'Internal business tools and dashboards built around your processes',
-        'Live demo sessions while both teams are at work',
-        'Bug fixing, security checks and backups after launch'
+      locations: [
+        { name: 'Dhaka', detail: 'Main office location' },
+        { name: 'BST (UTC +6)', detail: 'Nearly overlapping' },
+        { name: 'Live calls', detail: 'Easy to schedule' },
+        { name: 'Business hours', detail: 'Full overlap daily' }
       ]
     },
     {
       id: 'nigeria',
+      mapX: 522,
+      mapY: 317,
       code: 'NG',
       country: 'Nigeria',
       city: 'Lagos',
@@ -134,136 +142,212 @@ export default function GlobalFootprintSection({ onServicesClick }) {
       status: 'Remote Scheduling Window',
       statLabel: 'How We Coordinate',
       statValue: 'Four and a half hours behind Bengaluru',
-      overview: 'West Africa is behind us, so work from there is typically reviewed during our evening and answered before your next morning. Client engagements are open to businesses in any country.',
-      highlights: [
-        'Booking platforms and customer-facing web systems',
-        'Digital assistants that capture enquiries from your website',
-        'Written status updates that bridge our working day and yours'
+      locations: [
+        { name: 'Lagos', detail: 'West Africa hub' },
+        { name: 'WAT (UTC +1)', detail: 'Behind our timezone' },
+        { name: 'Evening reviews', detail: 'Our time, next AM yours' },
+        { name: 'Async support', detail: 'Written documentation' }
       ]
     }
   ];
 
   const currentHub = hubs.find(h => h.id === activeHubId) || hubs[0];
+  const metrics = [
+    { value: '01', label: 'Kathmandu headquarters' },
+    { value: String(hubs.length - 1).padStart(2, '0'), label: 'Regional coverage markets' },
+    { value: String(ENGAGEMENT_STEPS.length).padStart(2, '0'), label: 'Engagement steps' },
+    { value: '30', label: 'Days post-launch support' }
+  ];
 
   return (
-    <section className="hp-band">
+    <section className="hp-band hp-band--white gf-operations">
       <div className="container">
-        <SectionHead
-          variant="band"
-          eyebrow="Delivery, Support and Communication"
-          title="Based in Bengaluru, Working to Your Business Hours"
-          lede="Velora Global builds and maintains custom web platforms, mobile applications and AI assistants for business clients, from our head office in Bengaluru, India, with an engineering office in Kathmandu, Nepal. Outside those two offices we work remotely — what changes by region is how your working hours overlap with ours, and what that means for meetings, demos and support."
-        />
-
-        <div className="hp-facts">
-          <div className="hp-fact">
-            <span className="hp-fact__value">{SERVICES_CATALOG.length}</span>
-            <span className="hp-fact__label">Service lines delivered</span>
-          </div>
-          <div className="hp-fact">
-            <span className="hp-fact__value">{ENGAGEMENT_STEPS.length}</span>
-            <span className="hp-fact__label">Steps from brief to launch</span>
-          </div>
-          <div className="hp-fact">
-            <span className="hp-fact__value">30 Days</span>
-            <span className="hp-fact__label">Post-launch support</span>
-          </div>
-          <div className="hp-fact">
-            <span className="hp-fact__value">UTC+5:30</span>
-            <span className="hp-fact__label">Head office in Bengaluru</span>
-          </div>
-        </div>
-
-        <div className="hp-grid">
-          <div className="hp-picker">
-            <span className="hp-picker__label">Select your region</span>
-            {hubs.map((hub) => (
-              <button
-                key={hub.id}
-                type="button"
-                className="hp-region"
-                onClick={() => setActiveHubId(hub.id)}
-                aria-pressed={hub.id === activeHubId}
-              >
-                <span className="hp-region__id">
-                  <span className="hp-code">{hub.code}</span>
-                  <span>
-                    <span className="hp-region__name">{hub.country}</span>
-                    <span className="hp-region__city">{hub.city}</span>
-                  </span>
-                </span>
-                {hub.id === 'india' && <span className="hp-tag">Head office</span>}
-              </button>
-            ))}
+        <header className="gf-hero">
+          <div className="gf-hero__copy">
+            <p className="gf-eyebrow">International operations &amp; delivery</p>
+            <h2 className="gf-hero__title">Based in Kathmandu.<br />Working to your business hours.</h2>
+            <p className="gf-hero__lede">
+              Velora Global builds and maintains custom web platforms, mobile applications and AI assistants for business clients from our headquarters in Balkumari, Kathmandu, Nepal. We coordinate regional delivery remotely, and what changes by region is how your working hours overlap with ours.
+            </p>
+            <p className="gf-hero__location">
+              <span className="gf-location-mark" aria-hidden="true" />
+              Headquarters · Balkumari, Kathmandu, Nepal
+            </p>
           </div>
 
-          <article key={activeHubId} className="hp-panel">
-            <div className="hp-panel__head">
-              <div className="hp-panel__who">
-                <span className="hp-code hp-code--lg">{currentHub.code}</span>
-                <div>
-                  <h3 className="hp-panel__title">{currentHub.country} Delivery Window</h3>
-                  <span className="hp-panel__city">{currentHub.city}</span>
-                </div>
-              </div>
-              <div className="hp-panel__chips">
-                <span className="hp-tag">
-                  <span className="hp-tag__dot" aria-hidden="true" />
-                  {currentHub.status}
-                </span>
-                <span className="hp-tag hp-tag--quiet">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  {currentHub.timezone}
-                </span>
-                <span className="hp-tag hp-tag--quiet">{currentHub.role}</span>
-              </div>
-            </div>
-
-            <p className="hp-panel__text">{currentHub.overview}</p>
-
-            <div className="hp-focus">
-              <span className="hp-focus__label">What we deliver</span>
-              <ul className="hp-focus__list">
-                {currentHub.highlights.map((item) => (
-                  <li key={item}>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--svc-accent)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <polyline points="4 12 9 17 20 6" />
-                    </svg>
-                    <span>{item}</span>
-                  </li>
+          <div className="gf-map-figure">
+            <svg
+              className="gf-map"
+              viewBox="0 0 960 540"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="World map showing Velora Global's Kathmandu base and regional delivery areas"
+            >
+              <defs>
+                <pattern id="gf-map-grid-lines" width="160" height="108" patternUnits="userSpaceOnUse">
+                  <path d="M160 0H0V108" fill="none" stroke="#101010" strokeOpacity="0.08" strokeWidth="1" />
+                </pattern>
+              </defs>
+              <rect width="960" height="540" fill="#F7F6F2" />
+              <rect width="960" height="540" fill="url(#gf-map-grid-lines)" />
+              <g className="gf-map-land">
+                <path d="M105 145 139 115 189 105 222 120 257 118 281 136 323 143 345 166 334 187 307 193 293 216 274 223 267 247 241 259 228 284 207 292 195 321 176 328 165 303 145 292 139 264 119 250 120 221 101 200 91 171Z" />
+                <path d="M258 321 284 328 303 347 318 357 323 385 344 406 337 436 350 461 337 492 319 516 305 494 294 467 291 439 274 414 270 387 253 362Z" />
+                <path d="M420 153 444 139 464 143 479 130 505 135 518 150 541 146 552 161 539 175 517 179 505 194 480 193 465 206 444 196 428 179Z" />
+                <path d="M468 208 492 198 515 205 531 225 548 235 553 262 570 280 563 309 550 328 545 355 527 378 518 408 500 428 485 402 479 372 462 351 455 320 440 298 447 268 438 242Z" />
+                <path d="M541 144 568 128 604 130 625 116 662 124 689 114 719 126 752 122 777 140 815 144 843 166 871 179 865 202 838 207 821 225 788 221 770 236 737 230 720 247 691 235 672 247 646 235 622 245 603 228 576 231 557 211 535 205 526 183Z" />
+                <path d="M737 352 763 342 790 351 819 349 843 365 837 386 856 404 844 425 816 433 792 422 769 427 746 408 729 385Z" />
+                <path d="M462 118 478 107 492 113 487 128 472 134Z" />
+                <path d="M873 302 885 296 895 303 891 315 878 316Z" />
+              </g>
+              <g className="gf-map-markers">
+                {hubs.map((hub) => (
+                  <g
+                    key={hub.id}
+                    className={`gf-map-point ${hub.id === 'nepal' ? 'gf-map-point--hq' : 'gf-map-point--coverage'} ${hub.id === activeHubId ? 'is-selected' : ''}`}
+                    transform={`translate(${hub.mapX} ${hub.mapY})`}
+                  >
+                    {hub.id === 'nepal' && <circle className="gf-map-point__hq-ring" r="11" />}
+                    {hub.id === activeHubId && <circle className="gf-map-point__focus" r="8" />}
+                    <circle className="gf-map-point__dot" r={hub.id === 'nepal' ? '5' : '3.5'} />
+                  </g>
                 ))}
-              </ul>
+              </g>
+            </svg>
+            <div className="gf-map-legend" role="group" aria-label="Map legend">
+              <span><i className="gf-map-legend__hq" /> Kathmandu headquarters</span>
+              <span><i className="gf-map-legend__coverage" /> Regional delivery coverage</span>
             </div>
+          </div>
+        </header>
 
-            <div className="hp-panel__foot">
-              <div>
-                <span className="hp-panel__stat-label">{currentHub.statLabel}</span>
-                <span className="hp-panel__stat-value">{currentHub.statValue}</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div className="hp-pillars">
-          {PRINCIPLES.map((principle) => (
-            <div key={principle.title} className="hp-pillar">
-              <span className="hp-pillar__icon">{principle.icon}</span>
-              <h4 className="hp-pillar__title">{principle.title}</h4>
-              <p className="hp-pillar__text">{principle.text}</p>
+        <dl className="gf-stat-strip" aria-label="International delivery facts">
+          {metrics.map((metric) => (
+            <div className="gf-stat" key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
 
-        {onServicesClick && (
-          <div className="hp-actions">
-            <button type="button" className="svc-btn svc-btn--primary" onClick={onServicesClick}>
-              Discuss Your Project
-            </button>
+        <section className="gf-regions" aria-labelledby="gf-regions-title">
+          <header className="gf-section-heading">
+            <p className="gf-eyebrow">Regional coverage</p>
+            <h3 id="gf-regions-title">One headquarters. Delivery across time zones.</h3>
+          </header>
+
+          <div className="gf-region-layout">
+            <nav className="gf-region-nav" aria-label="Choose a delivery region">
+              {hubs.map((hub) => (
+                <button
+                  key={hub.id}
+                  type="button"
+                  className={`gf-region-nav__item ${hub.id === activeHubId ? 'is-active' : ''}`}
+                  onClick={() => setActiveHubId(hub.id)}
+                  aria-pressed={hub.id === activeHubId}
+                  aria-controls="gf-region-panel"
+                >
+                  <span className="gf-region-nav__code">{hub.code}</span>
+                  <span className="gf-region-nav__copy">
+                    <strong>{hub.country}</strong>
+                    <small>{hub.id === 'nepal' ? 'Headquarters' : hub.role}</small>
+                  </span>
+                  <span className="gf-region-nav__indicator" aria-hidden="true" />
+                </button>
+              ))}
+            </nav>
+
+            <article className="gf-region-panel" id="gf-region-panel" aria-labelledby="gf-region-title" key={currentHub.id}>
+              <header className="gf-region-panel__head">
+                <p className="gf-region-panel__classification">{currentHub.status} · {currentHub.role}</p>
+                <h4 className="gf-region-panel__title" id="gf-region-title">{currentHub.country}</h4>
+                <p className="gf-region-panel__intro">
+                  Regional coverage includes {currentHub.city}. Its classification is {currentHub.role.toLowerCase()}, and the listed time zone is {currentHub.timezone}.
+                </p>
+              </header>
+
+              <dl className="gf-region-meta">
+                <div><dt>City / region</dt><dd>{currentHub.city}</dd></div>
+                <div><dt>Time zone</dt><dd>{currentHub.timezone}</dd></div>
+                <div><dt>Delivery classification</dt><dd>{currentHub.status}</dd></div>
+              </dl>
+
+              <div className="gf-region-columns">
+                <section className="gf-region-column" aria-labelledby="gf-deliver-title">
+                  <h5 id="gf-deliver-title">What We Deliver</h5>
+                  <ul className="gf-service-list">
+                    {SERVICES_CATALOG.map((service) => (
+                      <li key={service.name}>
+                        <strong>{service.name}</strong>
+                        <span>{service.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section className="gf-region-column" aria-labelledby="gf-coordinate-title">
+                  <h5 id="gf-coordinate-title">How We Coordinate</h5>
+                  <p className="gf-region-summary">
+                    <span>{currentHub.statLabel}</span>
+                    {currentHub.statValue}
+                  </p>
+                  <h6 className="gf-coverage-title">Coverage &amp; working windows</h6>
+                  <ul className="gf-coverage-list">
+                    {currentHub.locations.map((location) => (
+                      <li key={`${location.name}-${location.detail}`}>
+                        <strong>{location.name}</strong>
+                        <span>{location.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            </article>
           </div>
-        )}
+        </section>
+
+        <section className="gf-principles" aria-label="Delivery principles">
+          {PRINCIPLES.map((principle) => (
+            <article key={principle.title} className="gf-principle">
+              <span className="gf-principle__icon">{principle.icon}</span>
+              <h4>{principle.title}</h4>
+              <p>{principle.text}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="gf-process" aria-labelledby="gf-process-title">
+          <header className="gf-section-heading">
+            <p className="gf-eyebrow">Engagement process</p>
+            <h3 id="gf-process-title">From first conversation to launch.</h3>
+          </header>
+          <ol className="gf-process-list">
+            {ENGAGEMENT_STEPS.map((step, index) => (
+              <li key={step.name}>
+                <span className="gf-process-list__number">{String(index + 1).padStart(2, '0')}</span>
+                <h4>{step.name}</h4>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="gf-contact" aria-labelledby="gf-contact-title">
+          <div>
+            <p className="gf-eyebrow">Start a conversation</p>
+            <h3 id="gf-contact-title">Discuss a project or delivery requirement.</h3>
+          </div>
+          <div className="gf-contact__links">
+            {onServicesClick && (
+              <button type="button" onClick={onServicesClick}>
+                Project enquiries
+              </button>
+            )}
+            <a href={`mailto:${ORG_FACTS.email}?subject=${encodeURIComponent('International delivery discussion')}`}>
+              Delivery discussions
+            </a>
+          </div>
+        </section>
       </div>
     </section>
   );

@@ -41,7 +41,7 @@ export const api = {
 
   // Public navigation
   getNavigation: () => request('/navigation'),
-  updateNavigation: (items, pages) => request('/navigation', { method: 'PUT', body: JSON.stringify({ items, pages }) }),
+  updateNavigation: (items, pages, collegeCollaborationEnabled) => request('/navigation', { method: 'PUT', body: JSON.stringify({ items, pages, collegeCollaborationEnabled }) }),
 
   // Authentication & Users
   getUsers: () => request('/users'),

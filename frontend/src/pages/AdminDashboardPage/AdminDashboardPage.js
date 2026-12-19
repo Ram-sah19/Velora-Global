@@ -12,7 +12,7 @@ const DEFAULT_NAV_ITEMS = [
   { id: 'services', label: 'Services', enabled: true, order: 2 },
   { id: 'company', label: 'Company', enabled: true, order: 3 },
   { id: 'internships', label: 'Explore Internships', enabled: true, order: 4 },
-  { id: 'training', label: 'Training Programs', enabled: true, order: 5 }
+  { id: 'life', label: 'Life at Velora Global', enabled: true, order: 5 }
 ];
 const DEFAULT_PAGES = [
   { id: 'home', label: 'Home', enabled: true },
@@ -22,6 +22,7 @@ const DEFAULT_PAGES = [
   { id: 'team', label: 'Team', enabled: true },
   { id: 'internships', label: 'Internships', enabled: true },
   { id: 'training', label: 'Training', enabled: true },
+  { id: 'life', label: 'Life at Velora Global', enabled: true },
   { id: 'projects', label: 'Projects', enabled: true },
   { id: 'privacy', label: 'Privacy Policy', enabled: true },
   { id: 'terms', label: 'Terms & Conditions', enabled: true }
@@ -65,6 +66,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
   const [saving, setSaving] = useState(false);
   const [navItems, setNavItems] = useState(DEFAULT_NAV_ITEMS);
   const [pageVisibility, setPageVisibility] = useState(DEFAULT_PAGES);
+  const [collegeCollaborationEnabled, setCollegeCollaborationEnabled] = useState(false);
   const [navSaving, setNavSaving] = useState(false);
 
   const loadRecords = async () => {
@@ -75,7 +77,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
   useEffect(() => {
     loadRecords();
     api.getNavigation()
-      .then(({ items, pages }) => {
+      .then(({ items, pages, collegeCollaborationEnabled: enabled }) => {
         if (Array.isArray(items) && items.length) {
           setNavItems([...items].sort((a, b) => a.order - b.order));
         }
@@ -85,6 +87,7 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
             enabled: pages.find(page => page.id === defaultPage.id)?.enabled !== false
           })));
         }
+        if (typeof enabled === 'boolean') setCollegeCollaborationEnabled(enabled);
       })
       .catch(() => {});
   }, []);
@@ -134,9 +137,12 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
   const saveNavigation = async () => {
     setNavSaving(true);
     try {
-      const res = await api.updateNavigation(navItems, pageVisibility);
+      const res = await api.updateNavigation(navItems, pageVisibility, collegeCollaborationEnabled);
       setNavItems(res.items);
       if (Array.isArray(res.pages)) setPageVisibility(res.pages);
+      if (typeof res.collegeCollaborationEnabled === 'boolean') {
+        setCollegeCollaborationEnabled(res.collegeCollaborationEnabled);
+      }
       showToast('Public navigation updated.', 'success');
     } catch (err) {
       showToast(err.message || 'Could not update navigation.', 'error');
@@ -165,19 +171,19 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
             <img
               src="/media/abhishek_sah.jpg"
-              alt="Rambilas Sah"
+              alt="Abhishek Sah"
               style={{ width: '65px', height: '65px', borderRadius: '50%', objectFit: 'cover', border: '3px solid #2563eb' }}
             />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.15rem', flexWrap: 'wrap' }}>
-                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: '#0b0f19', margin: 0 }}>Rambilas Sah</h2>
+                <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: '#0b0f19', margin: 0 }}>Abhishek Sah</h2>
                 <span className="badge badge-coral" style={{ fontSize: '0.72rem' }}>Founder &amp; CEO</span>
               </div>
               <p style={{ color: '#64748b', fontSize: '0.85rem', margin: 0 }}>
                 Staff desk • signed in as {currentUser?.name || 'administrator'}
               </p>
               <span style={{ fontSize: '0.75rem', color: '#2563eb', fontWeight: '600' }}>
-                Co-founders: Krishna Sah (CTO) &amp; Rohit Sah (COO)
+                Co-founders: Krishna Rouniyar (CTO) &amp; Rohit Sah (COO)
               </span>
             </div>
           </div>
@@ -370,6 +376,17 @@ export default function AdminDashboardPage({ currentUser, onCertificateOpen, onL
                       {page.label}
                     </label>
                   ))}
+                  <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1rem', color: '#0b0f19', margin: '1.25rem 0 0.25rem' }}>
+                    Home page banner
+                  </h2>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', padding: '0.65rem 0.75rem', border: '1px solid #e2e8f0', borderRadius: '10px', color: '#0b0f19', fontWeight: 700 }}>
+                    <input
+                      type="checkbox"
+                      checked={collegeCollaborationEnabled}
+                      onChange={(event) => setCollegeCollaborationEnabled(event.target.checked)}
+                    />
+                    Show college collaboration banner
+                  </label>
                   <button type="button" className="btn-premium" onClick={saveNavigation} disabled={navSaving} style={{ marginTop: '0.5rem', padding: '0.8rem' }}>
                     {navSaving ? 'Saving...' : 'Save navigation'}
                   </button>

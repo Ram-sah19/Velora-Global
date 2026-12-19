@@ -1,0 +1,852 @@
+.life-editorial {
+  background: #f7f6f2;
+  color: #101010;
+  --le-gold: #c5a04a;
+  --le-ink: #101010;
+  --le-muted: #52524e;
+  --le-line: rgba(16, 16, 16, 0.14);
+  --le-gold-line: rgba(197, 160, 74, 0.45);
+  --le-serif: Georgia, 'Times New Roman', serif;
+  --svc-band: #f7f6f2;
+  --svc-band-eyebrow: #c5a04a;
+  overflow-x: clip;
+}
+
+.life-editorial .svc-section-title,
+.life-editorial h1,
+.life-editorial .le-serif {
+  font-family: var(--le-serif);
+  color: var(--le-ink);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.life-editorial .ip-label {
+  color: var(--le-gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.le-section {
+  margin-top: clamp(4.5rem, 8vw, 7rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--le-line);
+}
+
+.le-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.le-head .svc-section-title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+}
+
+/* Scroll reveal */
+.le-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.le-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 1. Our Culture — exact magazine-spread display typography */
+.le-magazine-spread {
+  max-width: 780px;
+  margin: 0 auto clamp(3rem, 6vw, 4.75rem);
+  text-align: center;
+}
+
+.le-magazine-eyebrow {
+  margin-bottom: 1.5rem;
+}
+
+.le-magazine-title {
+  margin: 0;
+  font-family: var(--le-serif);
+  font-weight: 700;
+  color: var(--le-ink);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.le-mag-line {
+  display: block;
+  font-size: clamp(4.2rem, 13vw, 9.5rem);
+}
+
+.le-mag-line--one {
+  text-align: right;
+  padding-right: 12%;
+}
+
+.le-mag-line--two {
+  text-align: center;
+  position: relative;
+}
+
+.le-mag-ast {
+  font-size: 0.34em;
+  font-weight: 400;
+  color: var(--le-gold);
+  vertical-align: super;
+  margin-left: 0.06em;
+}
+
+.le-mag-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.le-mag-deck {
+  font-family: var(--le-serif);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--le-ink);
+  text-align: right;
+  max-width: 24ch;
+  justify-self: end;
+}
+
+.le-mag-line--three {
+  text-align: left;
+  line-height: 0.88;
+}
+
+.le-mag-note {
+  margin: 2.25rem auto 0;
+  max-width: 52ch;
+  font-family: var(--le-serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--le-muted);
+}
+
+.le-culture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  border-top: 1px solid var(--le-line);
+}
+
+@media (max-width: 640px) {
+  .le-mag-line--one {
+    padding-right: 4%;
+  }
+
+  .le-mag-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .le-mag-deck {
+    text-align: center;
+    justify-self: center;
+    order: 2;
+  }
+
+  .le-mag-line--three {
+    text-align: center;
+    order: 1;
+  }
+}
+
+.le-culture-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2.35rem 0;
+  border-bottom: 1px solid var(--le-line);
+  align-items: baseline;
+}
+
+.le-culture-num {
+  font-family: var(--le-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: rgba(197, 160, 74, 0.85);
+  line-height: 1;
+}
+
+.le-culture-tag {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--le-muted);
+}
+
+.le-culture-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--le-serif);
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--le-ink);
+}
+
+.le-culture-text {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--le-muted);
+}
+
+/* 2. What Makes Velora Global Different — 3 architectural typographic columns */
+.le-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  border-top: 1px solid var(--le-line);
+  border-bottom: 1px solid var(--le-line);
+}
+
+.le-diff-col {
+  padding: 2.75rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+}
+
+.le-diff-col:first-child {
+  padding-left: 0;
+}
+
+.le-diff-col:last-child {
+  padding-right: 0;
+}
+
+.le-diff-num {
+  display: block;
+  font-family: var(--le-serif);
+  font-size: clamp(3.5rem, 5.5vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--le-gold);
+  margin-bottom: 3rem;
+}
+
+.le-diff-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--le-serif);
+  font-size: clamp(1.5rem, 2.1vw, 1.85rem);
+  font-weight: 500;
+  color: var(--le-ink);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.le-diff-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--le-muted);
+}
+
+/* 3. Our Work Environment — asymmetric photography layout */
+.le-env-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.le-env-figure {
+  margin: 0;
+}
+
+.le-env-figure--tall {
+  margin-top: 2.75rem;
+}
+
+.le-env-figure--wide {
+  margin-top: 1rem;
+}
+
+.le-env-frame {
+  overflow: hidden;
+  background: #eae7df;
+}
+
+.le-env-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.le-env-figure:hover .le-env-img {
+  transform: scale(1.035);
+}
+
+.le-env-img--1 { aspect-ratio: 4 / 3; }
+.le-env-img--2 { aspect-ratio: 3 / 4; }
+.le-env-img--3 { aspect-ratio: 1 / 1; }
+
+.le-env-cap {
+  padding-top: 1.1rem;
+  border-bottom: 1px solid var(--le-line);
+  padding-bottom: 1.25rem;
+}
+
+.le-env-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--le-gold);
+}
+
+.le-env-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--le-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--le-ink);
+}
+
+.le-env-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--le-muted);
+}
+
+/* 4. Employee & Intern Experiences — featured quote + horizontal pair */
+.le-quote-featured {
+  padding: 2.5rem 0 3rem;
+  border-bottom: 1px solid var(--le-gold-line);
+  position: relative;
+}
+
+.le-quote-mark {
+  display: block;
+  font-family: var(--le-serif);
+  font-size: 4rem;
+  line-height: 0.6;
+  color: var(--le-gold);
+  margin-bottom: 1rem;
+}
+
+.le-quote-featured blockquote {
+  margin: 0 0 1.5rem;
+  max-width: 780px;
+  font-family: var(--le-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.4;
+  color: var(--le-ink);
+}
+
+.le-quote-author strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--le-ink);
+}
+
+.le-quote-author span {
+  font-size: 0.82rem;
+  color: var(--le-muted);
+}
+
+.le-quote-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem;
+  padding-top: 2.5rem;
+}
+
+.le-quote-secondary {
+  border-left: 2px solid var(--le-gold);
+  padding-left: 1.5rem;
+}
+
+.le-quote-secondary blockquote {
+  margin: 0 0 1.15rem;
+  font-family: var(--le-serif);
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--le-ink);
+}
+
+/* 5. Career Growth — connected horizontal/vertical timeline */
+.le-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  position: relative;
+}
+
+.le-timeline::before {
+  content: '';
+  position: absolute;
+  top: 1.35rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--le-gold-line);
+}
+
+.le-timeline-step {
+  position: relative;
+}
+
+.le-timeline-dot {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: #f7f6f2;
+  border: 1px solid var(--le-gold);
+  color: var(--le-gold);
+  font-family: var(--le-serif);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.le-timeline-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--le-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--le-ink);
+}
+
+.le-timeline-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--le-muted);
+}
+
+/* 6. Current Job Openings — clean editorial job list */
+.le-jobs-list {
+  border-top: 1px solid var(--le-line);
+}
+
+.le-job-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--le-line);
+  transition: background-color 0.25s ease;
+}
+
+.le-job-row:hover {
+  background: rgba(197, 160, 74, 0.05);
+}
+
+.le-job-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--le-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  color: var(--le-ink);
+}
+
+.le-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--le-gold);
+}
+
+.le-job-desc {
+  margin: 0 0 0.75rem;
+  max-width: 680px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--le-muted);
+}
+
+.le-job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--le-muted);
+}
+
+.le-job-skills li::before {
+  content: '— ';
+  color: var(--le-gold);
+}
+
+.le-jobs-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--le-gold);
+}
+
+.le-jobs-empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border-top: 1px solid var(--le-gold-line);
+  border-bottom: 1px solid var(--le-gold-line);
+}
+
+/* Beyond the Screen editorial photos */
+.le-beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.le-beyond-figure {
+  margin: 0;
+}
+
+.le-beyond-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.le-beyond-figure:hover .le-beyond-img {
+  transform: scale(1.035);
+}
+
+/* Hiring process editorial columns */
+.le-hiring-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.le-hiring-step {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--le-gold);
+}
+
+@media (max-width: 980px) {
+  .le-diff-grid,
+  .le-beyond-grid,
+  .le-hiring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .le-env-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .le-env-figure--tall,
+  .le-env-figure--wide {
+    margin-top: 0;
+  }
+
+  .le-timeline {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 1.35rem;
+  }
+
+  .le-timeline::before {
+    top: 0;
+    bottom: 0;
+    left: 2.72rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .le-timeline-step {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0 1.25rem;
+    align-items: start;
+  }
+
+  .le-timeline-dot {
+    margin-bottom: 0;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .le-culture-grid,
+  .le-diff-grid,
+  .le-env-grid,
+  .le-quote-row,
+  .le-beyond-grid,
+  .le-hiring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .le-diff-col {
+    border-left: none;
+    border-top: 1px solid var(--le-line);
+    padding: 2rem 0 0.5rem;
+    min-height: 0;
+  }
+
+  .le-diff-col:first-child {
+    border-top: none;
+    padding-top: 1.5rem;
+  }
+
+  .le-diff-num {
+    margin-bottom: 1.25rem;
+  }
+
+  .le-job-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 1.75rem 0;
+  }
+
+  .le-culture-item {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .le-env-img,
+  .le-beyond-img {
+    transition: none;
+  }
+}
+
+/* 2. What Makes Velora Global Different — 4-column architectural grid */
+.le-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--le-line);
+  border-bottom: 1px solid var(--le-line);
+}
+
+.le-arch-col {
+  padding: 2rem 1.75rem 2.5rem;
+  border-left: 1px solid var(--le-line);
+}
+
+.le-arch-col:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.le-arch-col:last-child {
+  padding-right: 0;
+}
+
+.le-arch-num {
+  display: block;
+  margin-bottom: 1.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--le-gold);
+}
+
+.le-arch-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.le-arch-img--tall {
+  aspect-ratio: 3 / 5;
+}
+
+.le-arch-col:hover .le-arch-img {
+  transform: scale(1.035);
+}
+
+.le-arch-title {
+  margin: 1.5rem 0 0.65rem;
+  font-family: var(--le-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--le-ink);
+}
+
+.le-arch-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--le-muted);
+}
+
+.le-arch-notes-head {
+  margin: 0 0 1.35rem;
+  font-family: var(--le-serif);
+  font-size: 1.25rem;
+  color: var(--le-ink);
+}
+
+.le-arch-note {
+  padding: 1rem 0;
+  border-top: 1px solid var(--le-line);
+}
+
+.le-arch-note-tag {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--le-gold);
+}
+
+.le-arch-note-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--le-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--le-ink);
+}
+
+@media (max-width: 980px) {
+  .le-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .le-arch-col:nth-child(3) {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .le-arch-col:nth-child(3),
+  .le-arch-col:nth-child(4) {
+    border-top: 1px solid var(--le-line);
+  }
+}
+
+@media (max-width: 640px) {
+  .le-arch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .le-arch-col {
+    border-left: none;
+    border-top: 1px solid var(--le-line);
+    padding: 1.75rem 0;
+  }
+
+  .le-arch-col:first-child {
+    border-top: none;
+  }
+
+  .le-arch-img--tall {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (max-width: 640px) {
+  .le-arch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .le-arch-col {
+    border-left: none;
+    border-top: 1px solid var(--le-line);
+    padding: 1.75rem 0;
+  }
+
+  .le-arch-col:first-child {
+    border-top: none;
+  }
+
+  .le-arch-img--tall {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Join the team CTA band - muted gold theme */
+.life-cta-band {
+  background: #f7f6f2 !important;
+  border-color: rgba(197, 160, 74, 0.3);
+  color: #101010;
+}
+
+.life-cta-band .svc-cta__title {
+  color: #000000;
+}
+
+.life-cta-band .svc-cta__text {
+  color: #000000;
+}
+
+.life-cta-band .svc-eyebrow {
+  color: #c5a04a;
+}
+
+.life-cta-band .svc-cta__facts dt {
+  color: #000000;
+}
+
+.life-cta-band .svc-cta__facts dd {
+  color: #000000;
+}
+
+.life-cta-band .svc-cta__actions .svc-btn {
+  background: transparent;
+  color: #000000;
+  border-color: rgba(197, 160, 74, 0.6);
+}
+
+.life-cta-band .svc-cta__actions .svc-btn:hover {
+  background: rgba(197, 160, 74, 0.15);
+  border-color: rgba(197, 160, 74, 0.8);
+}
+
+.life-cta-band .svc-cta__actions .svc-btn--primary:hover {
+  background: #c5a04a;
+  color: #000000;
+}

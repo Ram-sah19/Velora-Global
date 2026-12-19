@@ -27,16 +27,16 @@ const initialData = {
   users: [
     {
       id: "user-admin-1",
-      name: "Rambilas Sah",
+      name: "Abhishek Sah",
       email: "ram@veloraglobal.com",
       role: "Founder & CEO",
       userType: "admin",
-      avatar: "/media/rambilas_sah.jpg",
+      avatar: "/media/abhishek_sah.jpg",
       bio: "Founder & CEO of Velora Global. Directing platform architecture and executive vision."
     },
     {
       id: "user-cofounder-1",
-      name: "Krishna Sah",
+      name: "Krishna Rouniyar",
       email: "krishna@veloraglobal.com",
       role: "Co-Founder & CTO",
       userType: "admin",
@@ -345,7 +345,7 @@ const initialData = {
       studentId: "user-student-1",
       studentName: "Aarav Sharma",
       programTitle: "Full Stack Development Internship",
-      evaluatorName: "Rambilas Sah (Founder & CEO)",
+      evaluatorName: "Abhishek Sah (Founder & CEO)",
       scores: { qualityOfWork: 9.5, technicalSkills: 9.2, creativity: 9.0, completionOfRequirements: 10.0, professionalApproach: 9.8 },
       overallScore: 9.5,
       grade: "A+",
@@ -363,9 +363,9 @@ const initialData = {
       issueDate: "2026-08-05",
       duration: "8 Weeks",
       grade: "A+",
-      founderSignature: "Rambilas Sah",
+      founderSignature: "Abhishek Sah",
       founderTitle: "Founder & CEO",
-      coFounders: ["Krishna Sah", "Rohit Sah"],
+      coFounders: ["Krishna Rouniyar", "Rohit Sah"],
       verificationUrl: "https://veloraglobal.com/verify/VG-2026-88491"
     }
   ]

@@ -169,10 +169,10 @@ export default function CertificateModal({ certificate, onClose }) {
             </div>
 
             <div className="cert-sign">
-              <p className="cert-sign-script">{certificate.founderSignature || 'Rambilas Sah'}</p>
+              <p className="cert-sign-script">{certificate.founderSignature || 'Abhishek Sah'}</p>
               <p className="cert-sign-label">Authorized Signatory</p>
               <span className="cert-sign-rule" aria-hidden="true" />
-              <p className="cert-sign-name">{certificate.founderSignature || 'Rambilas Sah'}</p>
+              <p className="cert-sign-name">{certificate.founderSignature || 'Abhishek Sah'}</p>
               <p className="cert-sign-role">{certificate.founderTitle || 'Founder & CEO'}</p>
               <p className="cert-sign-org">{ORG_FACTS.name}</p>
             </div>
