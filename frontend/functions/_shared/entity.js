@@ -24,7 +24,7 @@ export const ORG = {
   logo: `${SITE}/logo.png`,
   image: `${SITE}/og-image.png`,
   description:
-    "Technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal, building software solutions for businesses and running project-based internships and practical tech training for students and working professionals.",
+    "Technology company headquartered in Balkumari, Kathmandu, Nepal, building software solutions for businesses and running project-based internships and practical tech training for students and working professionals.",
   email: "info@velora-global.online",
   telephone: "+977-9714642988",
   founded: "2026",
@@ -41,8 +41,8 @@ export const ORG = {
  * not show, and no profile URLs are asserted because none could be verified.
  */
 export const PEOPLE = [
-  { slug: "rambilas-sah", name: "Rambilas Sah", jobTitle: "Founder & CEO", listedOn: "/team" },
-  { slug: "krishna-sah", name: "Krishna Sah", jobTitle: "Co-Founder & CTO", listedOn: "/team" },
+  { slug: "abhishek-sah", name: "Abhishek Sah", jobTitle: "Founder & CEO", listedOn: "/team" },
+  { slug: "krishna-rouniyar", name: "Krishna Rouniyar", jobTitle: "Co-Founder & CTO", listedOn: "/team" },
   { slug: "rohit-sah", name: "Rohit Sah", jobTitle: "Co-Founder & COO", listedOn: "/team" },
   {
     slug: "shivshankar-sah",
@@ -84,7 +84,7 @@ export const FAQS = {
     {
       question: "What does Velora Global do?",
       answer:
-        "Velora Global is a technology company headquartered in Bengaluru, India, with an engineering office in Kathmandu, Nepal. It builds custom web applications, cross-platform iOS and Android mobile apps and AI chatbot systems for business clients, and runs project-driven internships and guided training programs for students and working professionals."
+        "Velora Global is a technology company headquartered in Balkumari, Kathmandu, Nepal. It builds custom web applications, cross-platform iOS and Android mobile apps and AI chatbot systems for business clients, and runs project-driven internships and guided training programs for students and working professionals."
     },
     {
       question: "Are Velora Global internship certificates verifiable?",
@@ -94,7 +94,7 @@ export const FAQS = {
     {
       question: "Who evaluates student project submissions?",
       answer:
-        "Project deliverables and code repositories are reviewed by our founding team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
+        "Project deliverables and code repositories are reviewed by our founding team: Abhishek Sah (Founder & CEO), Krishna Rouniyar (Co-Founder & CTO) and Rohit Sah (Co-Founder & COO). Each submission is scored against five published criteria and returned with written remarks."
     },
     {
       question: "What is the difference between the Internship and Training programs?",
@@ -131,7 +131,7 @@ export const FAQS = {
     {
       question: "Can we meet the team in person?",
       answer:
-        "Yes. Discovery meetings are held at our head office in Bengaluru or at our office in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with Founder Rambilas Sah and the delivery team."
+        "Yes. Discovery meetings are held at our headquarters in Balkumari, Kathmandu, or remotely over Google Meet or Zoom, with the founding team and the delivery team."
     },
     {
       question: "Do we need to choose the technology or platforms?",
@@ -197,17 +197,17 @@ export const FAQS = {
     {
       question: "What kind of organization is Velora Global?",
       answer:
-        "Velora Global is a technology company with its head office in Bengaluru, India and an engineering office in Kathmandu, Nepal. It has two sides: a software team that builds web, mobile and AI systems for business clients, and a training arm that runs project-driven internships and guided programs for students and working professionals."
+        "Velora Global is a technology company headquartered in Kathmandu, Nepal. It has two sides: a software team that builds web, mobile and AI systems for business clients, and a training arm that runs project-driven internships and guided programs for students and working professionals."
     },
     {
       question: "Who runs Velora Global?",
       answer:
-        "Rambilas Sah is the Founder and CEO. Krishna Sah is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
+        "Abhishek Sah is the Founder and CEO. Krishna Rouniyar is Co-Founder and CTO, Rohit Sah is Co-Founder and COO, and Shivshankar Sah leads contracts and operations. Program delivery is coordinated by the Technical Programs Lead and the University Relations Lead."
     },
     {
       question: "How do I contact Velora Global?",
       answer:
-        "Email info@velora-global.online for general enquiries, call or message the number published in the site footer, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Bengaluru or Kathmandu."
+        "Email info@velora-global.online for general enquiries, call or message the number published in the site footer, or submit the project enquiry form on the services page. We work remotely and can also meet in person at our Kathmandu headquarters."
     }
   ]
 };
@@ -428,7 +428,7 @@ function organizationNode() {
     "telephone": ORG.telephone,
     "foundingDate": ORG.founded,
     "sameAs": ORG.sameAs,
-    "founder": [{ "@id": personId("rambilas-sah") }],
+    "founder": [{ "@id": personId("abhishek-sah") }],
     "employee": personNodes().map((person) => ({ "@id": person["@id"] }))
   };
 }
@@ -498,7 +498,7 @@ function serviceNode(seo) {
       "Custom web applications, cross-platform mobile applications, AI chatbot systems, SEO and ongoing website maintenance, delivered through a four-step engagement: discovery meeting, scope blueprint, agile sprints with live demos, then launch with source code transfer and 30 days of post-launch support.",
     "provider": { "@id": ORG_ID },
     "url": canonical,
-    "areaServed": "Remote and in-person from our head office in Bengaluru, India and our engineering office in Kathmandu, Nepal",
+    "areaServed": "Remote and in-person from our headquarters in Kathmandu, Nepal",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Software Development Services",

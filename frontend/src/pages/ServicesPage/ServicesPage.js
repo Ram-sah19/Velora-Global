@@ -312,7 +312,7 @@ export default function ServicesPage({ selectedCategory = 'all', currentUser }) 
         id="svc-cta-title"
         eyebrow="Direct Leadership Consultation"
         title="Schedule a Face-to-Face Project Discussion"
-        text="Visit our office in Balkumari, Kathmandu, or book an interactive video session with Founder Rambilas Sah & our delivery team to discuss your project requirements."
+        text="Visit our office in Balkumari, Kathmandu, or book an interactive video session with Founder Abhishek Sah & our delivery team to discuss your project requirements."
         actions={
           <>
             <a

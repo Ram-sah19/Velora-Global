@@ -32,8 +32,8 @@ const WHATSAPP_URL = `https://wa.me/${ORG_FACTS.telephone.replace(/\D/g, '')}` +
 
 /** The four directors, with the same photo per person /team already publishes. */
 const LEADERSHIP_PHOTOS = {
-  'Rambilas Sah': '/media/abhishek_sah.jpg',
-  'Krishna Sah': '/media/rambilas_sah.png',
+  'Abhishek Sah': '/media/abhishek_sah.jpg',
+  'Krishna Rouniyar': '/media/rambilas_sah.png',
   'Rohit Sah': '/media/rohit_sah.jpg',
   'Shivshankar Sah': '/media/shivshankar_anime.svg'
 };
@@ -47,7 +47,7 @@ export default function AboutPage({ onServicesClick, onExploreClick, onTrainingC
           level={1}
           eyebrow="The Company"
           title="About Velora Global"
-          lede={`${ORG_FACTS.name} is a technology company with its head office in Bengaluru, India and an engineering office in Kathmandu, Nepal. One team builds software for business clients; the same team runs internships and training for students and working professionals.`}
+          lede={`${ORG_FACTS.name} is a technology company headquartered in Kathmandu, Nepal. One team builds software for business clients; the same team runs internships and training for students and working professionals.`}
         />
 
         <dl className="ip-facts">
@@ -169,7 +169,7 @@ export default function AboutPage({ onServicesClick, onExploreClick, onTrainingC
         id="about-cta-title"
         eyebrow="Get in touch"
         title="Talk to us about a project or a program"
-        text="Email us for general enquiries, call the number listed here, or submit the project enquiry form on the services page. We work remotely and can also meet in person in Bengaluru or Kathmandu."
+        text="Email us for general enquiries, call the number listed here, or submit the project enquiry form on the services page. We work remotely and can also meet in person at our Kathmandu headquarters."
         actions={
           <>
             <a className="svc-btn svc-btn--primary" href={`mailto:${ORG_FACTS.email}`}>

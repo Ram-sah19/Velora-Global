@@ -7,7 +7,7 @@ export const PROJECTS = [
   {
     id: 1,
     kind: 'client',
-    image: '/media/project-chitwan.jpg',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',
     sector: 'Tourism & Travel',
     title: 'Chitwan National Park Tour Website',
     region: 'Chitwan, Nepal',
@@ -24,7 +24,7 @@ export const PROJECTS = [
   {
     id: 2,
     kind: 'client',
-    image: '/media/project-clinic.jpg',
+    image: 'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1200&q=88',
     sector: 'Healthcare & Clinics',
     title: 'Smile Garden Clinic Website',
     region: 'Nepal',
@@ -41,7 +41,7 @@ export const PROJECTS = [
   {
     id: 3,
     kind: 'client',
-    image: '/media/project-school.jpg',
+    image: 'https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=1200&q=88',
     sector: 'Education & Schools',
     title: 'Pioneer School Website',
     region: 'Nepal',
@@ -58,7 +58,7 @@ export const PROJECTS = [
   {
     id: 4,
     kind: 'concept',
-    image: '/media/concept-circle.jpg',
+    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=88',
     sector: 'Enterprise Security & Cryptography',
     title: 'Velora Circle — End-to-End Encrypted Collaboration Suite',
     region: 'Enterprise & high-security deployments',
@@ -76,7 +76,7 @@ export const PROJECTS = [
   {
     id: 5,
     kind: 'concept',
-    image: '/media/concept-education.jpg',
+    image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=88',
     sector: 'Education & Global Consultancy',
     title: 'Overseas Education & Visa Advisory Platform',
     region: 'Australia, USA & Nepal',
@@ -94,7 +94,7 @@ export const PROJECTS = [
   {
     id: 6,
     kind: 'concept',
-    image: '/media/concept-dining.jpg',
+    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=88',
     sector: 'Hospitality & Food Tech',
     title: 'Restaurant Digital QR Menu & Table Ordering System',
     region: 'Kathmandu Valley & Pokhara',
@@ -112,7 +112,7 @@ export const PROJECTS = [
   {
     id: 7,
     kind: 'concept',
-    image: '/media/concept-commerce.jpg',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=88',
     sector: 'Retail & E-Commerce',
     title: 'E-Commerce Brand Store & Direct Order System',
     region: 'Nepal nationwide delivery',

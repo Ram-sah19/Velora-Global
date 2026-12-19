@@ -7,6 +7,7 @@ export const tabToPathMap = {
   services: '/services',
   about: '/about',
   careers: '/careers',
+  life: '/life-at-velora-global',
   team: '/team',
   internships: '/internships',
   training: '/training',
@@ -25,6 +26,7 @@ export const pathToTabMap = {
   '/team': 'team',
   '/about': 'about',
   '/careers': 'careers',
+  '/life-at-velora-global': 'life',
   '/internships': 'internships',
   '/training': 'training',
   '/projects': 'projects',
@@ -41,6 +43,7 @@ export const pageTitles = {
   services: 'Software Solutions for Businesses in Nepal | Velora Global',
   about: 'Velora Global | Software Solutions, Internships & Training',
   careers: 'Careers & Open Jobs at Velora Global | Nepal',
+  life: 'Life at Velora Global | Culture, Team & Workplace',
   team: 'Executive Leadership & Mentors | Velora Global',
   internships: 'Student Tech Internships in Nepal | Real Project Experience',
   training: 'Practical Tech Training in Nepal for Students | Velora Global',
@@ -52,11 +55,12 @@ export const pageTitles = {
 };
 
 export const pageDescriptions = {
-  home: 'Custom software solutions for businesses in Nepal, plus real-project internships and practical tech training for students. Built from Bengaluru and Kathmandu, delivered remotely.',
+  home: 'Custom software solutions for businesses in Nepal, plus real-project internships and practical tech training for students. Built from our Kathmandu headquarters and delivered remotely.',
   services: 'Custom software solutions for Nepalese businesses: web platforms, mobile apps, AI chatbots, SEO and digital marketing with clear NPR pricing.',
   about: 'Velora Global builds software for businesses and provides project-based internships and practical training for students in Nepal.',
   careers: 'Apply for current Velora Global openings: Sales Intern, Business Development Intern and Code Instructor.',
-  team: 'Meet the Velora Global leadership team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.',
+  life: 'Discover the people, learning culture and working environment at Velora Global.',
+  team: 'Meet the Velora Global leadership team: Abhishek Sah (Founder & CEO), Krishna Rouniyar (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.',
   internships: 'Student internships in Nepal where you build real project deliverables with 1-to-1 mentors, code reviews and a verified certificate. Remote durations from 2 weeks to 6 months.',
   training: 'Practical tech training in Nepal for students and working professionals: frontend, backend, full stack, AI, Python, Java, UI/UX, mobile and testing.',
   projects: 'Client websites we delivered for a national park tour, a clinic and a school, plus concept builds for enterprise, education, dining and retail.',

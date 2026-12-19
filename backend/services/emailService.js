@@ -329,7 +329,9 @@ async function sendInquiryEmail(inquiry) {
   await sendMail({
     from: 'Velora Global Inquiries',
     to: recipientEmail,
-    subject: `New Inquiry: ${inquiry.projectType || 'General'} from ${inquiry.clientName}`,
+    subject: inquiry.projectType === 'career'
+      ? `Career Application: ${inquiry.companyName || 'Open Position'} from ${inquiry.clientName}`
+      : `New Inquiry: ${inquiry.projectType || 'General'} from ${inquiry.clientName}`,
     html: `
       <h2>New Inquiry / Contact Form Received</h2>
       <p><strong>Name:</strong> ${inquiry.clientName}</p>

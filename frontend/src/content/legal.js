@@ -206,7 +206,7 @@ export const TERMS_SECTIONS = [
   {
     heading: '13. Who You Are Contracting With',
     paragraphs: [
-      'Velora Global, headquartered in Bengaluru, India, and operating from Balkumari, Ring Road, Kathmandu, Nepal, is the party to every enrollment and engagement described in these terms. Write to info@velora-global.online or call +977-9714642988 to reach the leadership team. Our company registration number and permanent account number (PAN) are stated on every invoice we issue, so you can verify who you are paying before you release funds.'
+      'Velora Global, headquartered in Balkumari, Ring Road, Kathmandu, Nepal, is the party to every enrollment and engagement described in these terms. Write to info@velora-global.online or call +977-9714642988 to reach the leadership team. Our company registration number and permanent account number (PAN) are stated on every invoice we issue, so you can verify who you are paying before you release funds.'
     ]
   },
   {

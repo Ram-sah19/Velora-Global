@@ -13,7 +13,7 @@ const certificateSchema = new mongoose.Schema({
   issueDate: { type: String },
   duration: { type: String },
   grade: { type: String },
-  founderSignature: { type: String, default: 'Rambilas Sah' },
+  founderSignature: { type: String, default: 'Abhishek Sah' },
   founderTitle: { type: String, default: 'Founder & CEO' },
   coFounders: [{ type: String }],
   verificationUrl: { type: String }

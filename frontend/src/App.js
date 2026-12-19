@@ -30,6 +30,7 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const CareersPage = lazy(() => import('./pages/CareersPage'));
+const LifeAtVeloraGlobalPage = lazy(() => import('./pages/LifeAtVeloraGlobalPage'));
 const TeamPage = lazy(() => import('./pages/TeamPage'));
 const InternshipsPage = lazy(() => import('./pages/InternshipsPage'));
 const TrainingPage = lazy(() => import('./pages/TrainingPage'));
@@ -52,6 +53,17 @@ const getVerifyIdFromUrl = () => {
 };
 const tabForPath = (path) => pathToTabMap[path] || (VERIFY_PATH.test(path) ? 'verify' : 'home');
 const getInitialTabFromUrl = () => tabForPath(normalizePath(window.location.pathname));
+const SCROLL_POSITIONS_KEY = 'vg_scroll_positions';
+
+const getScrollPositionKey = () => `${window.location.pathname}${window.location.search}`;
+
+const saveScrollPosition = () => {
+  try {
+    const positions = JSON.parse(sessionStorage.getItem(SCROLL_POSITIONS_KEY) || '{}');
+    positions[getScrollPositionKey()] = window.scrollY;
+    sessionStorage.setItem(SCROLL_POSITIONS_KEY, JSON.stringify(positions));
+  } catch (e) {}
+};
 
 export default function App() {
   const [activeTab, setActiveTab] = useState(getInitialTabFromUrl);
@@ -61,9 +73,10 @@ export default function App() {
   const [visiblePages, setVisiblePages] = useState({});
   const [activeCertificate, setActiveCertificate] = useState(null);
   const [introReady, setIntroReady] = useState(!!sessionStorage.getItem('vg_intro_done'));
+  const [collegeCollaborationEnabled, setCollegeCollaborationEnabled] = useState(false);
   // On the home landing the college notice takes the screen straight after the splash, so the
   // cookie banner sits out until the notice has had its turn.
-  const [noticeHold, setNoticeHold] = useState(activeTab === 'home');
+  const [noticeHold, setNoticeHold] = useState(false);
   const [, setIsAuthRestoring] = useState(true);
 
   // Authentication State with Instant 30-Day Session Restoration
@@ -148,9 +161,9 @@ export default function App() {
   );
 
   // Helper to sync browser URL bar with selected tab
-  const navigateTab = useCallback((tab, replace = false) => {
-    const targetPath = pathForTab(tab);
-    if (window.location.pathname !== targetPath) {
+  const navigateTab = useCallback((tab, replace = false, hash = '') => {
+    const targetPath = `${pathForTab(tab)}${hash}`;
+    if (`${window.location.pathname}${window.location.hash}` !== targetPath) {
       if (replace) {
         window.history.replaceState({ tab }, '', targetPath);
       } else {
@@ -188,10 +201,13 @@ export default function App() {
 
   useEffect(() => {
     api.getNavigation()
-      .then(({ pages }) => {
+      .then(({ pages, collegeCollaborationEnabled: enabled }) => {
         if (Array.isArray(pages)) {
           setVisiblePages(Object.fromEntries(pages.map(page => [page.id, page.enabled])));
         }
+        const bannerEnabled = enabled !== false;
+        setCollegeCollaborationEnabled(bannerEnabled);
+        if (!bannerEnabled) setNoticeHold(false);
       })
       .catch(() => {});
   }, []);
@@ -206,16 +222,61 @@ export default function App() {
   }, [activeTab, visiblePages, navigateTab]);
 
 
-  // Scroll to top and ensure scrollbar is free on tab switch
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+
+    let scrollFrame;
+    const handleScroll = () => {
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = window.requestAnimationFrame(saveScrollPosition);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('beforeunload', saveScrollPosition);
+
+    return () => {
+      window.cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('beforeunload', saveScrollPosition);
+      window.history.scrollRestoration = previousScrollRestoration;
+      saveScrollPosition();
+    };
+  }, []);
+
+  // Restore the saved position on refresh; navigate between tabs as usual.
   const isFirstTabRender = useRef(true);
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const isInitialRender = isFirstTabRender.current;
+    if (isInitialRender) {
+      isFirstTabRender.current = false;
+
+      let savedPosition = null;
+      try {
+        const positions = JSON.parse(sessionStorage.getItem(SCROLL_POSITIONS_KEY) || '{}');
+        savedPosition = positions[getScrollPositionKey()];
+      } catch (e) {}
+
+      if (window.location.hash === '#careers' && activeTab === 'life') {
+        document.getElementById('careers')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (Number.isFinite(savedPosition)) {
+        const restore = () => window.scrollTo({ top: savedPosition, left: 0, behavior: 'instant' });
+        restore();
+        window.requestAnimationFrame(restore);
+        window.setTimeout(restore, 300);
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    } else if (window.location.hash === '#careers' && activeTab === 'life') {
+      document.getElementById('careers')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     document.body.style.overflow = 'unset';
 
     // A route change in a SPA is invisible to screen readers unless focus follows it.
     // Skipped on mount so the first paint doesn't steal focus from the address bar.
-    if (isFirstTabRender.current) {
-      isFirstTabRender.current = false;
+    if (isInitialRender) {
       return;
     }
     mainRef.current?.focus({ preventScroll: true });
@@ -254,7 +315,7 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser, activeTab]);
 
-  const handleTabChange = (tab, replace = false) => {
+  const handleTabChange = (tab, replace = false, hash = '') => {
     if (visiblePages[tab] === false && tab !== 'client' && tab !== 'admin' && tab !== 'verify') {
       setActiveTab('home');
       navigateTab('home', replace);
@@ -265,8 +326,13 @@ export default function App() {
       navigateTab('client', replace);
       return;
     }
+    if (activeTab === tab && hash) {
+      navigateTab(tab, replace, hash);
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     setActiveTab(tab);
-    navigateTab(tab, replace);
+    navigateTab(tab, replace, hash);
   };
 
 
@@ -302,7 +368,7 @@ export default function App() {
         <NotificationToast />
         {!noticeHold && <CookieBanner />}
         {/* College collaboration notice — opens on the home page once the splash is done */}
-        {introReady && activeTab === 'home' && (
+        {collegeCollaborationEnabled && introReady && activeTab === 'home' && (
           <CollegeCollabPopup
             onExploreClick={() => handleTabChange('internships')}
             onTrainingClick={() => handleTabChange('training')}
@@ -356,6 +422,10 @@ export default function App() {
               )}
 
               {activeTab === 'careers' && <CareersPage />}
+
+              {activeTab === 'life' && (
+                <LifeAtVeloraGlobalPage onCareersClick={() => handleTabChange('careers')} />
+              )}
 
               {activeTab === 'team' && (
                 <TeamPage 

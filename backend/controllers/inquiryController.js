@@ -10,7 +10,7 @@ const MAX_COMPANY_LEN = 150;
 
 const ALLOWED_PROJECT_TYPES = [
   'general', 'web-development', 'mobile-app', 'ai-automation',
-  'enterprise-solutions', 'internship', 'training', 'other'
+  'enterprise-solutions', 'internship', 'training', 'career', 'other'
 ];
 
 function stripHtml(str) {

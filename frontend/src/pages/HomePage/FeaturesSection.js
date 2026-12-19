@@ -12,7 +12,7 @@ export default function FeaturesSection() {
     {
       badge: "Direct mentorship",
       title: "Executive Founding Leadership",
-      description: "Direct evaluation and mentorship from Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), and Rohit Sah (Co-Founder & COO)."
+      description: "Direct evaluation and mentorship from Abhishek Sah (Founder & CEO), Krishna Rouniyar (Co-Founder & CTO), and Rohit Sah (Co-Founder & COO)."
     },
     {
       badge: "Portfolio projects",

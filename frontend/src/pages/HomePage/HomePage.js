@@ -90,7 +90,7 @@ export default function HomePage({ onExploreClick, onTrainingClick, onServicesCl
       {/* 3. Product Concepts: four concept builds in a plus grid, full-width teal band */}
       <ProductConceptsSection onConsultationClick={onConsultationClick} onProjectsClick={onProjectsClick} />
 
-      {/* 4. Global Footprint (Bengaluru head office, Kathmandu office and remote delivery windows) */}
+      {/* 4. Global Footprint (Kathmandu headquarters and remote delivery windows) */}
       <GlobalFootprintSection
         onServicesClick={onServicesClick}
       />

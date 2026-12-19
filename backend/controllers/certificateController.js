@@ -91,7 +91,7 @@ exports.createCertificate = async (req, res) => {
       programTitle,
       duration,
       issueDate,
-      founderSignature: 'Rambilas Sah',
+      founderSignature: 'Abhishek Sah',
       founderTitle: 'Founder & CEO',
       verificationUrl: `https://velora-global.online/verify/${certificateId}`
     });

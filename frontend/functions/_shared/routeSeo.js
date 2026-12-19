@@ -58,7 +58,7 @@ const TRAINING = {
 const TEAM = {
   title: "Executive Leadership & Mentors | Velora Global",
   description:
-    "Meet the Velora Global leadership team: Rambilas Sah (Founder & CEO), Krishna Sah (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.",
+    "Meet the Velora Global leadership team: Abhishek Sah (Founder & CEO), Krishna Rouniyar (Co-Founder & CTO), Rohit Sah (Co-Founder & COO) and Shivshankar Sah.",
   canonical: SITE + "/team",
   graph: "team"
 };
@@ -77,6 +77,14 @@ const CAREERS = {
   description:
     "Apply for current Velora Global openings: Sales Intern, Business Development Intern and Code Instructor.",
   canonical: SITE + "/careers",
+  graph: "webpage"
+};
+
+const LIFE = {
+  title: "Life at Velora Global | Culture, Team & Workplace",
+  description:
+    "Discover the people, learning culture and working environment at Velora Global.",
+  canonical: SITE + "/life-at-velora-global",
   graph: "webpage"
 };
 
@@ -148,6 +156,7 @@ export const ROUTE_SEO = {
   "/team": TEAM,
   "/about": ABOUT,
   "/careers": CAREERS,
+  "/life-at-velora-global": LIFE,
   "/privacy-policy": PRIVACY,
   "/terms": TERMS,
   "/client": CLIENT,
